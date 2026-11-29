@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T11:46:52.153Z",
+  "updatedAt": "2026-11-29T12:53:58.536Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Far Cry 6",
+          "appid": 2369390,
+          "hours": 0.1,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/0155dcf6a44343b85e682b48648d95716f92a5c6/capsule_231x87.jpg?t=1793372616",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/64af0c6b70ef233bbdff1e5ffe0e397481efb3c9/header.jpg?t=1793372616",
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-11-29"
+        },
         {
           "title": "Arma Reforger",
           "appid": 1874880,
@@ -28,20 +37,11 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/714010/d5e9221e92990e5736994f070ffcd7c4e3af9345/header.jpg?t=1795555692",
           "lastPlayed": "25 ноября",
           "lastPlayedISO": "2026-11-25"
-        },
-        {
-          "title": "Porthole - Local Port Sharing",
-          "appid": 4963920,
-          "hours": 0.8,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4963920/ce00a59a1cf8307b182aadaa126709449c02a988/capsule_231x87.jpg?t=1795036334",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4963920/ce84efea650deec876b695490b5ca8d095b92931/header.jpg?t=1795036334",
-          "lastPlayed": "24 ноября",
-          "lastPlayedISO": "2026-11-24"
         }
       ],
       "library": {
-        "totalHours": 204.10000000000002,
-        "appsWithTime": 59,
+        "totalHours": 204.20000000000002,
+        "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.1,
           "730": 5.8,
@@ -82,6 +82,7 @@
           "2100280": 2.6,
           "2174740": 0,
           "2290180": 0.5,
+          "2369390": 0.1,
           "2730270": 0,
           "2767030": 0.7,
           "2807960": 0.6,
@@ -113,6 +114,7 @@
           "1898290": "LEGO® Bricktales",
           "1938090": "Call of Duty®",
           "2073620": "Arena Breakout: Infinite",
+          "2369390": "Far Cry 6",
           "3008130": "Dying Light: The Beast",
           "4131730": "VHOLUME",
           "4963920": "Porthole - Local Port Sharing"
@@ -162,6 +164,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Far Cry 6",
+          "appid": 2369390,
+          "hours": 0.1,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-11-29"
+        },
+        {
           "title": "Arma Reforger",
           "appid": 1874880,
           "hours": 42,
@@ -174,16 +183,9 @@
           "hours": 0,
           "lastPlayed": "25 ноября",
           "lastPlayedISO": "2026-11-25"
-        },
-        {
-          "title": "Porthole - Local Port Sharing",
-          "appid": 4963920,
-          "hours": 0.8,
-          "lastPlayed": "24 ноября",
-          "lastPlayedISO": "2026-11-24"
         }
       ],
-      "refreshAt": 1795952810991,
+      "refreshAt": 1795956835573,
       "networkDegraded": false
     },
     "javierping": {
@@ -635,7 +637,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1795952810991,
+      "refreshAt": 1795956835573,
       "networkDegraded": false
     }
   }
