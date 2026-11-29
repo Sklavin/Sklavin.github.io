@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T17:41:53.371Z",
+  "updatedAt": "2026-11-29T18:45:21.469Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -186,7 +186,7 @@
           "lastPlayedISO": "2026-11-29"
         }
       ],
-      "refreshAt": 1795974112477,
+      "refreshAt": 1795977920527,
       "networkDegraded": false
     },
     "javierping": {
@@ -198,6 +198,15 @@
       "libraryCount": 116,
       "memberSince": "13 марта 2022",
       "recent": [
+        {
+          "title": "ARC Raiders",
+          "appid": 1808500,
+          "hours": 54,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/542a243d39bd7ed791359be9e96c82f419b81475/capsule_231x87.jpg?t=1794215815",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/41ee6c5c81a5797132879892586465b917acc563/header_alt_assets_9.jpg?t=1794215815",
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-11-29"
+        },
         {
           "title": "R.E.P.O.",
           "appid": 3241660,
@@ -213,15 +222,6 @@
           "hours": 842,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
-          "lastPlayed": "23 ноября",
-          "lastPlayedISO": "2026-11-23"
-        },
-        {
-          "title": "Human Fall Flat",
-          "appid": 477160,
-          "hours": 0.6,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/818d0be6795713f18b62d6a6a02740f7ede461d3/capsule_231x87_alt_assets_27.jpg?t=1793018738",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/9258286b309480a3ce438c07cb51fadf3ea2f1d1/header_alt_assets_27.jpg?t=1793018738",
           "lastPlayed": "23 ноября",
           "lastPlayedISO": "2026-11-23"
         }
@@ -617,6 +617,13 @@
       },
       "htmlRecent": [
         {
+          "title": "ARC Raiders",
+          "appid": 1808500,
+          "hours": 54,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-11-29"
+        },
+        {
           "title": "R.E.P.O.",
           "appid": 3241660,
           "hours": 30,
@@ -629,16 +636,9 @@
           "hours": 842,
           "lastPlayed": "23 ноября",
           "lastPlayedISO": "2026-11-23"
-        },
-        {
-          "title": "Human Fall Flat",
-          "appid": 477160,
-          "hours": 0.6,
-          "lastPlayed": "23 ноября",
-          "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1795974112477,
+      "refreshAt": 1795977920527,
       "networkDegraded": false
     }
   }
