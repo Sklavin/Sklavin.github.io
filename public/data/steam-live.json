@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T18:45:21.469Z",
+  "updatedAt": "2026-11-29T19:50:54.718Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 42,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-11-29"
+        },
         {
           "title": "Team Fortress 2",
           "appid": 440,
@@ -26,15 +35,6 @@
           "hours": 0.1,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/0155dcf6a44343b85e682b48648d95716f92a5c6/capsule_231x87.jpg?t=1793372616",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/64af0c6b70ef233bbdff1e5ffe0e397481efb3c9/header.jpg?t=1793372616",
-          "lastPlayed": "29 ноября",
-          "lastPlayedISO": "2026-11-29"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 42,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
           "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
         }
@@ -165,6 +165,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 42,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-11-29"
+        },
+        {
           "title": "Team Fortress 2",
           "appid": 440,
           "hours": 0.2,
@@ -177,16 +184,9 @@
           "hours": 0.1,
           "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 42,
-          "lastPlayed": "29 ноября",
-          "lastPlayedISO": "2026-11-29"
         }
       ],
-      "refreshAt": 1795977920527,
+      "refreshAt": 1795981853789,
       "networkDegraded": false
     },
     "javierping": {
@@ -201,10 +201,10 @@
         {
           "title": "ARC Raiders",
           "appid": 1808500,
-          "hours": 54,
+          "hours": 55,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/542a243d39bd7ed791359be9e96c82f419b81475/capsule_231x87.jpg?t=1794215815",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/41ee6c5c81a5797132879892586465b917acc563/header_alt_assets_9.jpg?t=1794215815",
-          "lastPlayed": "сегодня",
+          "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
         },
         {
@@ -227,7 +227,7 @@
         }
       ],
       "library": {
-        "totalHours": 2597.1000000000004,
+        "totalHours": 2598.1000000000004,
         "appsWithTime": 329,
         "hoursByAppId": {
           "10": 2.8,
@@ -449,7 +449,7 @@
           "1761270": 1.3,
           "1782210": 0.4,
           "1797880": 3.6,
-          "1808500": 54,
+          "1808500": 55,
           "1815330": 1,
           "1818450": 10.4,
           "1832220": 0.8,
@@ -611,7 +611,7 @@
           {
             "appid": 1808500,
             "title": "ARC Raiders",
-            "hours": 54
+            "hours": 55
           }
         ]
       },
@@ -619,8 +619,8 @@
         {
           "title": "ARC Raiders",
           "appid": 1808500,
-          "hours": 54,
-          "lastPlayed": "сегодня",
+          "hours": 55,
+          "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
         },
         {
@@ -638,7 +638,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1795977920527,
+      "refreshAt": 1795981853789,
       "networkDegraded": false
     }
   }
