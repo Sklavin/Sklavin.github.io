@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T10:50:05.237Z",
+  "updatedAt": "2026-11-29T11:46:52.153Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -14,10 +14,10 @@
         {
           "title": "Arma Reforger",
           "appid": 1874880,
-          "hours": 41,
+          "hours": 42,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
-          "lastPlayed": "сегодня",
+          "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
         },
         {
@@ -40,7 +40,7 @@
         }
       ],
       "library": {
-        "totalHours": 203.10000000000002,
+        "totalHours": 204.10000000000002,
         "appsWithTime": 59,
         "hoursByAppId": {
           "440": 0.1,
@@ -72,7 +72,7 @@
           "1386040": 0,
           "1428100": 0.3,
           "1808500": 1.9,
-          "1874880": 41,
+          "1874880": 42,
           "1890860": 0.1,
           "1898290": 0.2,
           "1913370": 1.1,
@@ -126,7 +126,7 @@
           {
             "appid": 1874880,
             "title": "Arma Reforger",
-            "hours": 41
+            "hours": 42
           },
           {
             "appid": 3354750,
@@ -164,8 +164,8 @@
         {
           "title": "Arma Reforger",
           "appid": 1874880,
-          "hours": 41,
-          "lastPlayed": "сегодня",
+          "hours": 42,
+          "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
         },
         {
@@ -183,7 +183,7 @@
           "lastPlayedISO": "2026-11-24"
         }
       ],
-      "refreshAt": 1795949404407,
+      "refreshAt": 1795952810991,
       "networkDegraded": false
     },
     "javierping": {
@@ -635,7 +635,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1795949404407,
+      "refreshAt": 1795952810991,
       "networkDegraded": false
     }
   }
