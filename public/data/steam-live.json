@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T16:58:25.115Z",
+  "updatedAt": "2026-11-30T18:04:42.343Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -14,7 +14,7 @@
         {
           "title": "Garry's Mod",
           "appid": 4000,
-          "hours": 4.3,
+          "hours": 4.7,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
           "lastPlayed": "30 ноября",
@@ -40,12 +40,12 @@
         }
       ],
       "library": {
-        "totalHours": 205.50000000000003,
+        "totalHours": 205.9,
         "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.2,
           "730": 5.8,
-          "4000": 4.3,
+          "4000": 4.7,
           "239140": 6.7,
           "243470": 0.5,
           "292000": 0.1,
@@ -159,7 +159,7 @@
           {
             "appid": 4000,
             "title": "Garry's Mod",
-            "hours": 4.3
+            "hours": 4.7
           }
         ]
       },
@@ -167,7 +167,7 @@
         {
           "title": "Garry's Mod",
           "appid": 4000,
-          "hours": 4.3,
+          "hours": 4.7,
           "lastPlayed": "30 ноября",
           "lastPlayedISO": "2026-11-30"
         },
@@ -186,7 +186,7 @@
           "lastPlayedISO": "2026-11-29"
         }
       ],
-      "refreshAt": 1796057903500,
+      "refreshAt": 1796061881193,
       "networkDegraded": false
     },
     "javierping": {
@@ -638,7 +638,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796057903500,
+      "refreshAt": 1796061881193,
       "networkDegraded": false
     }
   }
