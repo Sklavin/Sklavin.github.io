@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T20:01:38.595Z",
+  "updatedAt": "2026-11-30T21:52:44.047Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Team Fortress 2",
+          "appid": 440,
+          "hours": 0.2,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/capsule_231x87.jpg?t=1757348372",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
+          "lastPlayed": "30 ноября",
+          "lastPlayedISO": "2026-11-30"
+        },
         {
           "title": "Garry's Mod",
           "appid": 4000,
@@ -28,15 +37,6 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
           "lastPlayed": "30 ноября",
           "lastPlayedISO": "2026-11-30"
-        },
-        {
-          "title": "Team Fortress 2",
-          "appid": 440,
-          "hours": 0.2,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/capsule_231x87.jpg?t=1757348372",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
-          "lastPlayed": "29 ноября",
-          "lastPlayedISO": "2026-11-29"
         }
       ],
       "library": {
@@ -165,6 +165,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Team Fortress 2",
+          "appid": 440,
+          "hours": 0.2,
+          "lastPlayed": "30 ноября",
+          "lastPlayedISO": "2026-11-30"
+        },
+        {
           "title": "Garry's Mod",
           "appid": 4000,
           "hours": 4.7,
@@ -177,16 +184,9 @@
           "hours": 43,
           "lastPlayed": "30 ноября",
           "lastPlayedISO": "2026-11-30"
-        },
-        {
-          "title": "Team Fortress 2",
-          "appid": 440,
-          "hours": 0.2,
-          "lastPlayed": "29 ноября",
-          "lastPlayedISO": "2026-11-29"
         }
       ],
-      "refreshAt": 1796068897494,
+      "refreshAt": 1796075563162,
       "networkDegraded": false
     },
     "javierping": {
@@ -638,7 +638,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796068897494,
+      "refreshAt": 1796075563162,
       "networkDegraded": false
     }
   }
