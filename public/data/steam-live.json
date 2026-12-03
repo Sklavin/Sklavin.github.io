@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-03T17:57:57.334Z",
+  "updatedAt": "2026-12-03T19:55:24.962Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 2,
       "libraryCount": 23,
@@ -14,10 +14,10 @@
         {
           "title": "Garry's Mod",
           "appid": 4000,
-          "hours": 6.3,
+          "hours": 6.6,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
-          "lastPlayed": "сегодня",
+          "lastPlayed": "3 декабря",
           "lastPlayedISO": "2026-12-03"
         },
         {
@@ -40,12 +40,12 @@
         }
       ],
       "library": {
-        "totalHours": 209.60000000000005,
+        "totalHours": 209.90000000000003,
         "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.6,
           "730": 5.8,
-          "4000": 6.3,
+          "4000": 6.6,
           "239140": 6.7,
           "243470": 0.5,
           "292000": 0.1,
@@ -144,14 +144,14 @@
             "hours": 6.7
           },
           {
+            "appid": 4000,
+            "title": "Garry's Mod",
+            "hours": 6.6
+          },
+          {
             "appid": 3419430,
             "title": "Bongo Cat",
             "hours": 6.4
-          },
-          {
-            "appid": 4000,
-            "title": "Garry's Mod",
-            "hours": 6.3
           },
           {
             "appid": 3008130,
@@ -169,8 +169,8 @@
         {
           "title": "Garry's Mod",
           "appid": 4000,
-          "hours": 6.3,
-          "lastPlayed": "сегодня",
+          "hours": 6.6,
+          "lastPlayed": "3 декабря",
           "lastPlayedISO": "2026-12-03"
         },
         {
@@ -188,13 +188,13 @@
           "lastPlayedISO": "2026-12-03"
         }
       ],
-      "refreshAt": 1796320675282,
+      "refreshAt": 1796327724004,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -640,7 +640,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796320675282,
+      "refreshAt": 1796327724004,
       "networkDegraded": false
     }
   }
