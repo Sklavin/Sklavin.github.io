@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T06:16:45.336Z",
+  "updatedAt": "2026-12-03T09:39:47.311Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "ROB RUN",
+          "appid": 4262460,
+          "hours": 1,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/0cef00dbfabf5f15adbf8b18e84cc8ef53dce963/capsule_231x87.jpg?t=1793811654",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1793811654",
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-03"
+        },
         {
           "title": "Garry's Mod",
           "appid": 4000,
@@ -28,19 +37,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
           "lastPlayed": "1 декабря",
           "lastPlayedISO": "2026-12-01"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 43,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
-          "lastPlayed": "30 ноября",
-          "lastPlayedISO": "2026-11-30"
         }
       ],
       "library": {
-        "totalHours": 207.10000000000002,
+        "totalHours": 207.50000000000003,
         "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.6,
@@ -98,7 +98,7 @@
           "3642880": 0.1,
           "4001890": 3.3,
           "4131730": 1.6,
-          "4262460": 0.6,
+          "4262460": 1,
           "4705510": 1.7,
           "4783780": 14,
           "4809930": 1.1,
@@ -118,6 +118,7 @@
           "2369390": "Far Cry 6",
           "3008130": "Dying Light: The Beast",
           "4131730": "VHOLUME",
+          "4262460": "ROB RUN",
           "4963920": "Porthole - Local Port Sharing"
         },
         "top": [
@@ -165,6 +166,13 @@
       },
       "htmlRecent": [
         {
+          "title": "ROB RUN",
+          "appid": 4262460,
+          "hours": 1,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-03"
+        },
+        {
           "title": "Garry's Mod",
           "appid": 4000,
           "hours": 5.5,
@@ -177,16 +185,9 @@
           "hours": 0.6,
           "lastPlayed": "1 декабря",
           "lastPlayedISO": "2026-12-01"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 43,
-          "lastPlayed": "30 ноября",
-          "lastPlayedISO": "2026-11-30"
         }
       ],
-      "refreshAt": 1796278604523,
+      "refreshAt": 1796290786437,
       "networkDegraded": false
     },
     "javierping": {
@@ -638,7 +639,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796278604523,
+      "refreshAt": 1796290786437,
       "networkDegraded": false
     }
   }
