@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T12:16:12.460Z",
+  "updatedAt": "2026-12-03T15:21:59.439Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Call of Duty®",
+          "appid": 1938090,
+          "hours": 29,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/0ac3cc02398b9db61c8db4fef2e3e1b4b8b66e4b/capsule_231x87.jpg?t=1794591176",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1794591176",
+          "lastPlayed": "3 декабря",
+          "lastPlayedISO": "2026-12-03"
+        },
         {
           "title": "Call of Duty®: Modern Warfare® II",
           "appid": 3595230,
@@ -28,19 +37,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1793811654",
           "lastPlayed": "3 декабря",
           "lastPlayedISO": "2026-12-03"
-        },
-        {
-          "title": "Garry's Mod",
-          "appid": 4000,
-          "hours": 5.5,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
-          "lastPlayed": "2 декабря",
-          "lastPlayedISO": "2026-12-02"
         }
       ],
       "library": {
-        "totalHours": 207.80000000000004,
+        "totalHours": 208.80000000000004,
         "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.6,
@@ -76,7 +76,7 @@
           "1890860": 0.1,
           "1898290": 0.2,
           "1913370": 1.1,
-          "1938090": 28,
+          "1938090": 29,
           "2073620": 3.5,
           "2073850": 0.1,
           "2100280": 2.6,
@@ -126,7 +126,7 @@
           {
             "appid": 1938090,
             "title": "Call of Duty®",
-            "hours": 63.8
+            "hours": 64.8
           },
           {
             "appid": 1874880,
@@ -167,6 +167,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Call of Duty®",
+          "appid": 1938090,
+          "hours": 29,
+          "lastPlayed": "3 декабря",
+          "lastPlayedISO": "2026-12-03"
+        },
+        {
           "title": "Call of Duty®: Modern Warfare® II",
           "appid": 3595230,
           "hours": 8.7,
@@ -179,16 +186,9 @@
           "hours": 1.3,
           "lastPlayed": "3 декабря",
           "lastPlayedISO": "2026-12-03"
-        },
-        {
-          "title": "Garry's Mod",
-          "appid": 4000,
-          "hours": 5.5,
-          "lastPlayed": "2 декабря",
-          "lastPlayedISO": "2026-12-02"
         }
       ],
-      "refreshAt": 1796300171738,
+      "refreshAt": 1796311318589,
       "networkDegraded": false
     },
     "javierping": {
@@ -640,7 +640,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796300171738,
+      "refreshAt": 1796311318589,
       "networkDegraded": false
     }
   }
