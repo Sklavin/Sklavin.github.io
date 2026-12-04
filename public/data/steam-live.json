@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T19:06:33.323Z",
+  "updatedAt": "2026-12-04T20:47:54.467Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -14,10 +14,10 @@
         {
           "title": "Call of Duty®: Modern Warfare® II",
           "appid": 3595230,
-          "hours": 8.7,
+          "hours": 10.2,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/054c163a183d9958c4d9eb9a08517ee2b4992ff3/capsule_231x87.jpg?t=1778886532",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/ce4d5e53b36cb9d3c4309d1df72bf8663bbbc7ef/header.jpg?t=1778886532",
-          "lastPlayed": "сегодня",
+          "lastPlayed": "4 декабря",
           "lastPlayedISO": "2026-12-04"
         },
         {
@@ -40,7 +40,7 @@
         }
       ],
       "library": {
-        "totalHours": 209.90000000000003,
+        "totalHours": 211.40000000000003,
         "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.6,
@@ -93,7 +93,7 @@
           "3326230": 1.1,
           "3354750": 8.3,
           "3419430": 6.4,
-          "3595230": 8.7,
+          "3595230": 10.2,
           "3595270": 27.1,
           "3642880": 0.1,
           "4001890": 3.3,
@@ -126,7 +126,7 @@
           {
             "appid": 1938090,
             "title": "Call of Duty®",
-            "hours": 64.8
+            "hours": 66.3
           },
           {
             "appid": 1874880,
@@ -169,8 +169,8 @@
         {
           "title": "Call of Duty®: Modern Warfare® II",
           "appid": 3595230,
-          "hours": 8.7,
-          "lastPlayed": "сегодня",
+          "hours": 10.2,
+          "lastPlayed": "4 декабря",
           "lastPlayedISO": "2026-12-04"
         },
         {
@@ -188,7 +188,7 @@
           "lastPlayedISO": "2026-12-03"
         }
       ],
-      "refreshAt": 1796411192286,
+      "refreshAt": 1796417273614,
       "networkDegraded": false
     },
     "javierping": {
@@ -640,7 +640,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796411192286,
+      "refreshAt": 1796417273614,
       "networkDegraded": false
     }
   }
