@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T14:04:01.897Z",
+  "updatedAt": "2026-12-05T15:42:26.502Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -188,7 +188,7 @@
           "lastPlayedISO": "2026-12-03"
         }
       ],
-      "refreshAt": 1796479440925,
+      "refreshAt": 1796485345679,
       "networkDegraded": false
     },
     "javierping": {
@@ -640,7 +640,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796479440925,
+      "refreshAt": 1796485345679,
       "networkDegraded": false
     }
   }
