@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T08:17:37.835Z",
+  "updatedAt": "2026-12-05T09:50:58.974Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Counter-Strike 2",
+          "appid": 730,
+          "hours": 6,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
+          "lastPlayed": "5 декабря",
+          "lastPlayedISO": "2026-12-05"
+        },
         {
           "title": "Call of Duty®: Modern Warfare® II",
           "appid": 3595230,
@@ -28,23 +37,14 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
           "lastPlayed": "3 декабря",
           "lastPlayedISO": "2026-12-03"
-        },
-        {
-          "title": "Call of Duty®",
-          "appid": 1938090,
-          "hours": 29,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/0ac3cc02398b9db61c8db4fef2e3e1b4b8b66e4b/capsule_231x87.jpg?t=1794591176",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1794591176",
-          "lastPlayed": "3 декабря",
-          "lastPlayedISO": "2026-12-03"
         }
       ],
       "library": {
-        "totalHours": 211.90000000000003,
+        "totalHours": 212.10000000000002,
         "appsWithTime": 60,
         "hoursByAppId": {
           "440": 0.6,
-          "730": 5.8,
+          "730": 6,
           "4000": 6.6,
           "239140": 6.7,
           "243470": 0.5,
@@ -161,11 +161,18 @@
           {
             "appid": 730,
             "title": "Counter-Strike 2",
-            "hours": 5.8
+            "hours": 6
           }
         ]
       },
       "htmlRecent": [
+        {
+          "title": "Counter-Strike 2",
+          "appid": 730,
+          "hours": 6,
+          "lastPlayed": "5 декабря",
+          "lastPlayedISO": "2026-12-05"
+        },
         {
           "title": "Call of Duty®: Modern Warfare® II",
           "appid": 3595230,
@@ -179,16 +186,9 @@
           "hours": 6.6,
           "lastPlayed": "3 декабря",
           "lastPlayedISO": "2026-12-03"
-        },
-        {
-          "title": "Call of Duty®",
-          "appid": 1938090,
-          "hours": 29,
-          "lastPlayed": "3 декабря",
-          "lastPlayedISO": "2026-12-03"
         }
       ],
-      "refreshAt": 1796458657038,
+      "refreshAt": 1796464258052,
       "networkDegraded": false
     },
     "javierping": {
@@ -640,7 +640,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796458657038,
+      "refreshAt": 1796464258052,
       "networkDegraded": false
     }
   }
