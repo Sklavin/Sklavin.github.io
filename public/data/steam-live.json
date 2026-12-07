@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:10:47.481Z",
+  "updatedAt": "2026-12-07T17:59:40.319Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -163,7 +163,7 @@
           "title": "Soundpad Demo",
           "appid": 632810,
           "hours": 1.6,
-          "lastPlayed": "сегодня",
+          "lastPlayed": "7 декабря",
           "lastPlayedISO": "2026-12-07"
         },
         {
@@ -181,7 +181,7 @@
           "lastPlayedISO": "2026-12-05"
         }
       ],
-      "refreshAt": 1796659846321,
+      "refreshAt": 1796666379043,
       "networkDegraded": false
     },
     "javierping": {
@@ -633,7 +633,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796659846321,
+      "refreshAt": 1796666379043,
       "networkDegraded": false
     }
   }
