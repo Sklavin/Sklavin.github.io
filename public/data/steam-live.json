@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:59:21.677Z",
+  "updatedAt": "2026-12-07T16:10:47.481Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -12,6 +12,15 @@
       "memberSince": "18 августа",
       "recent": [
         {
+          "title": "Sven Co-op",
+          "appid": 225840,
+          "hours": 0.1,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/225840/capsule_231x87.jpg?t=1794376667",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/225840/header.jpg?t=1794376667",
+          "lastPlayed": "7 декабря",
+          "lastPlayedISO": "2026-12-07"
+        },
+        {
           "title": "Counter-Strike 2",
           "appid": 730,
           "hours": 6.6,
@@ -19,33 +28,16 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
           "lastPlayed": "5 декабря",
           "lastPlayedISO": "2026-12-05"
-        },
-        {
-          "title": "Call of Duty®: Modern Warfare® II",
-          "appid": 3595230,
-          "hours": 10.7,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/054c163a183d9958c4d9eb9a08517ee2b4992ff3/capsule_231x87.jpg?t=1778886532",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/ce4d5e53b36cb9d3c4309d1df72bf8663bbbc7ef/header.jpg?t=1778886532",
-          "lastPlayed": "4 декабря",
-          "lastPlayedISO": "2026-12-04"
-        },
-        {
-          "title": "Garry's Mod",
-          "appid": 4000,
-          "hours": 6.6,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
-          "lastPlayed": "3 декабря",
-          "lastPlayedISO": "2026-12-03"
         }
       ],
       "library": {
-        "totalHours": 212.70000000000002,
-        "appsWithTime": 60,
+        "totalHours": 212.8,
+        "appsWithTime": 61,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
           "4000": 6.6,
+          "225840": 0.1,
           "239140": 6.7,
           "243470": 0.5,
           "292000": 0.1,
@@ -108,6 +100,7 @@
           "440": "Team Fortress 2",
           "730": "Counter-Strike 2",
           "4000": "Garry's Mod",
+          "225840": "Sven Co-op",
           "477160": "Human Fall Flat",
           "552520": "Far Cry® 5",
           "714010": "Aimlabs",
@@ -167,28 +160,28 @@
       },
       "htmlRecent": [
         {
+          "title": "Soundpad Demo",
+          "appid": 632810,
+          "hours": 1.6,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-07"
+        },
+        {
+          "title": "Sven Co-op",
+          "appid": 225840,
+          "hours": 0.1,
+          "lastPlayed": "7 декабря",
+          "lastPlayedISO": "2026-12-07"
+        },
+        {
           "title": "Counter-Strike 2",
           "appid": 730,
           "hours": 6.6,
           "lastPlayed": "5 декабря",
           "lastPlayedISO": "2026-12-05"
-        },
-        {
-          "title": "Call of Duty®: Modern Warfare® II",
-          "appid": 3595230,
-          "hours": 10.7,
-          "lastPlayed": "4 декабря",
-          "lastPlayedISO": "2026-12-04"
-        },
-        {
-          "title": "Garry's Mod",
-          "appid": 4000,
-          "hours": 6.6,
-          "lastPlayed": "3 декабря",
-          "lastPlayedISO": "2026-12-03"
         }
       ],
-      "refreshAt": 1796655560108,
+      "refreshAt": 1796659846321,
       "networkDegraded": false
     },
     "javierping": {
@@ -640,7 +633,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796655560108,
+      "refreshAt": 1796659846321,
       "networkDegraded": false
     }
   }
