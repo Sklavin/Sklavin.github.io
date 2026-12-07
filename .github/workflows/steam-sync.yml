@@ -2,24 +2,22 @@ name: Steam sync
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 */3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  sync:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,5 +49,23 @@ jobs:
         with:
           path: dist
 
-      - id: deployment
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deployment.outputs.page_url }}
+    steps:
+      - name: Задеплоить (попытка 1)
+        id: deploy_first
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Пауза перед повтором
+        if: steps.deploy_first.outcome == 'failure'
+        run: sleep 20
+
+      - name: Задеплоить (попытка 2)
+        id: deployment
+        if: steps.deploy_first.outcome == 'failure'
         uses: actions/deploy-pages@v4
