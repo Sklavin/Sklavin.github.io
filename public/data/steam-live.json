@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-09T13:20:59.040Z",
+  "updatedAt": "2026-12-09T16:35:40.328Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 2,
       "libraryCount": 23,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Garry's Mod",
+          "appid": 4000,
+          "hours": 6.9,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
+          "lastPlayed": "9 декабря",
+          "lastPlayedISO": "2026-12-09"
+        },
         {
           "title": "Sven Co-op",
           "appid": 225840,
@@ -19,24 +28,15 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/225840/header.jpg?t=1794376667",
           "lastPlayed": "7 декабря",
           "lastPlayedISO": "2026-12-07"
-        },
-        {
-          "title": "Counter-Strike 2",
-          "appid": 730,
-          "hours": 6.6,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
-          "lastPlayed": "5 декабря",
-          "lastPlayedISO": "2026-12-05"
         }
       ],
       "library": {
-        "totalHours": 212.8,
+        "totalHours": 213.10000000000002,
         "appsWithTime": 61,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
-          "4000": 6.6,
+          "4000": 6.9,
           "225840": 0.1,
           "239140": 6.7,
           "243470": 0.5,
@@ -132,6 +132,11 @@
             "hours": 8.3
           },
           {
+            "appid": 4000,
+            "title": "Garry's Mod",
+            "hours": 6.9
+          },
+          {
             "appid": 239140,
             "title": "Dying Light",
             "hours": 6.7
@@ -139,11 +144,6 @@
           {
             "appid": 730,
             "title": "Counter-Strike 2",
-            "hours": 6.6
-          },
-          {
-            "appid": 4000,
-            "title": "Garry's Mod",
             "hours": 6.6
           },
           {
@@ -160,6 +160,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Garry's Mod",
+          "appid": 4000,
+          "hours": 6.9,
+          "lastPlayed": "9 декабря",
+          "lastPlayedISO": "2026-12-09"
+        },
+        {
           "title": "Soundpad Demo",
           "appid": 632810,
           "hours": 1.6,
@@ -172,22 +179,15 @@
           "hours": 0.1,
           "lastPlayed": "7 декабря",
           "lastPlayedISO": "2026-12-07"
-        },
-        {
-          "title": "Counter-Strike 2",
-          "appid": 730,
-          "hours": 6.6,
-          "lastPlayed": "5 декабря",
-          "lastPlayedISO": "2026-12-05"
         }
       ],
-      "refreshAt": 1796822458273,
+      "refreshAt": 1796834138982,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -633,7 +633,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796822458273,
+      "refreshAt": 1796834138982,
       "networkDegraded": false
     }
   }
