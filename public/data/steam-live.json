@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-10T04:39:22.905Z",
+  "updatedAt": "2026-12-10T07:40:39.462Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 2,
       "libraryCount": 24,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Call of Juarez Gunslinger",
+          "appid": 204450,
+          "hours": 0,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/capsule_231x87.jpg?t=1794323968",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968",
+          "lastPlayed": "9 декабря",
+          "lastPlayedISO": "2026-12-09"
+        },
         {
           "title": "Garry's Mod",
           "appid": 4000,
@@ -19,15 +28,6 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
           "lastPlayed": "9 декабря",
           "lastPlayedISO": "2026-12-09"
-        },
-        {
-          "title": "Sven Co-op",
-          "appid": 225840,
-          "hours": 0.1,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/225840/capsule_231x87.jpg?t=1794376667",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/225840/header.jpg?t=1794376667",
-          "lastPlayed": "7 декабря",
-          "lastPlayedISO": "2026-12-07"
         }
       ],
       "library": {
@@ -100,6 +100,7 @@
           "440": "Team Fortress 2",
           "730": "Counter-Strike 2",
           "4000": "Garry's Mod",
+          "204450": "Call of Juarez Gunslinger",
           "225840": "Sven Co-op",
           "477160": "Human Fall Flat",
           "552520": "Far Cry® 5",
@@ -160,6 +161,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Call of Juarez Gunslinger",
+          "appid": 204450,
+          "hours": 0,
+          "lastPlayed": "9 декабря",
+          "lastPlayedISO": "2026-12-09"
+        },
+        {
           "title": "Garry's Mod",
           "appid": 4000,
           "hours": 7.8,
@@ -172,22 +180,15 @@
           "hours": 1.6,
           "lastPlayed": "7 декабря",
           "lastPlayedISO": "2026-12-07"
-        },
-        {
-          "title": "Sven Co-op",
-          "appid": 225840,
-          "hours": 0.1,
-          "lastPlayed": "7 декабря",
-          "lastPlayedISO": "2026-12-07"
         }
       ],
-      "refreshAt": 1796877561832,
+      "refreshAt": 1796888437636,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -633,7 +634,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796877561832,
+      "refreshAt": 1796888437636,
       "networkDegraded": false
     }
   }
