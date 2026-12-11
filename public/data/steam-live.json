@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-11T07:33:37.549Z",
+  "updatedAt": "2026-12-11T10:34:53.010Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 2,
       "libraryCount": 24,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 44,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
+          "lastPlayed": "11 декабря",
+          "lastPlayedISO": "2026-12-11"
+        },
         {
           "title": "Garry's Mod",
           "appid": 4000,
@@ -19,19 +28,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
           "lastPlayed": "10 декабря",
           "lastPlayedISO": "2026-12-10"
-        },
-        {
-          "title": "Call of Juarez Gunslinger",
-          "appid": 204450,
-          "hours": 0,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/capsule_231x87.jpg?t=1794323968",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968",
-          "lastPlayed": "9 декабря",
-          "lastPlayedISO": "2026-12-09"
         }
       ],
       "library": {
-        "totalHours": 214.4,
+        "totalHours": 215.4,
         "appsWithTime": 61,
         "hoursByAppId": {
           "440": 0.6,
@@ -64,7 +64,7 @@
           "1386040": 0,
           "1428100": 0.3,
           "1808500": 1.9,
-          "1874880": 43,
+          "1874880": 44,
           "1890860": 0.1,
           "1898290": 0.2,
           "1913370": 1.1,
@@ -125,7 +125,7 @@
           {
             "appid": 1874880,
             "title": "Arma Reforger",
-            "hours": 43
+            "hours": 44
           },
           {
             "appid": 3354750,
@@ -161,6 +161,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 44,
+          "lastPlayed": "11 декабря",
+          "lastPlayedISO": "2026-12-11"
+        },
+        {
           "title": "Garry's Mod",
           "appid": 4000,
           "hours": 8.2,
@@ -173,22 +180,15 @@
           "hours": 0,
           "lastPlayed": "10 декабря",
           "lastPlayedISO": "2026-12-10"
-        },
-        {
-          "title": "Call of Juarez Gunslinger",
-          "appid": 204450,
-          "hours": 0,
-          "lastPlayed": "9 декабря",
-          "lastPlayedISO": "2026-12-09"
         }
       ],
-      "refreshAt": 1796974416286,
+      "refreshAt": 1796985291988,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -635,7 +635,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1796974416286,
+      "refreshAt": 1796985291988,
       "networkDegraded": false
     }
   }
