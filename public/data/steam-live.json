@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-12T10:11:39.134Z",
+  "updatedAt": "2026-12-12T12:58:44.792Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
       "libraryCount": 25,
@@ -14,10 +14,10 @@
         {
           "title": "Besiege",
           "appid": 346010,
-          "hours": 0,
+          "hours": 0.3,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/c0baf8adef0b0c7221d0dc1a0ea7672554d6fa21/capsule_231x87.jpg?t=1785839167",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/header.jpg?t=1785839167",
-          "lastPlayed": "сегодня",
+          "lastPlayed": "12 декабря",
           "lastPlayedISO": "2026-12-12"
         },
         {
@@ -40,8 +40,8 @@
         }
       ],
       "library": {
-        "totalHours": 216.4,
-        "appsWithTime": 61,
+        "totalHours": 216.70000000000002,
+        "appsWithTime": 62,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
@@ -52,6 +52,7 @@
           "292000": 0.1,
           "313120": 0.4,
           "341940": 0.2,
+          "346010": 0.3,
           "359550": 2.9,
           "393380": 0.8,
           "431960": 1,
@@ -173,8 +174,8 @@
         {
           "title": "Besiege",
           "appid": 346010,
-          "hours": 0,
-          "lastPlayed": "сегодня",
+          "hours": 0.3,
+          "lastPlayed": "12 декабря",
           "lastPlayedISO": "2026-12-12"
         },
         {
@@ -192,13 +193,13 @@
           "lastPlayedISO": "2026-12-10"
         }
       ],
-      "refreshAt": 1797070298362,
+      "refreshAt": 1797080324019,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -645,7 +646,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797070298362,
+      "refreshAt": 1797080324019,
       "networkDegraded": false
     }
   }
