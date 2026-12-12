@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T07:16:25.180Z",
+  "updatedAt": "2026-12-12T10:11:39.134Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -7,10 +7,19 @@
       "url": "https://steamcommunity.com/id/javops/",
       "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
-      "level": 2,
-      "libraryCount": 24,
+      "level": 3,
+      "libraryCount": 25,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Besiege",
+          "appid": 346010,
+          "hours": 0,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/c0baf8adef0b0c7221d0dc1a0ea7672554d6fa21/capsule_231x87.jpg?t=1785839167",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/header.jpg?t=1785839167",
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-12"
+        },
         {
           "title": "Arma Reforger",
           "appid": 1874880,
@@ -102,6 +111,7 @@
           "4000": "Garry's Mod",
           "204450": "Call of Juarez Gunslinger",
           "225840": "Sven Co-op",
+          "346010": "Besiege",
           "477160": "Human Fall Flat",
           "552520": "Far Cry® 5",
           "714010": "Aimlabs",
@@ -161,6 +171,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Besiege",
+          "appid": 346010,
+          "hours": 0,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-12"
+        },
+        {
           "title": "Arma Reforger",
           "appid": 1874880,
           "hours": 45,
@@ -173,16 +190,9 @@
           "hours": 8.2,
           "lastPlayed": "10 декабря",
           "lastPlayedISO": "2026-12-10"
-        },
-        {
-          "title": "Dirt Town Demo",
-          "appid": 5471710,
-          "hours": 0,
-          "lastPlayed": "10 декабря",
-          "lastPlayedISO": "2026-12-10"
         }
       ],
-      "refreshAt": 1797059784367,
+      "refreshAt": 1797070298362,
       "networkDegraded": false
     },
     "javierping": {
@@ -635,7 +645,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797059784367,
+      "refreshAt": 1797070298362,
       "networkDegraded": false
     }
   }
