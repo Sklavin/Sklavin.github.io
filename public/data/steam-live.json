@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-14T04:42:55.007Z",
+  "updatedAt": "2026-12-14T07:59:40.231Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
       "libraryCount": 25,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 45,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
+          "lastPlayed": "13 декабря",
+          "lastPlayedISO": "2026-12-13"
+        },
         {
           "title": "Besiege",
           "appid": 346010,
@@ -19,15 +28,6 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/header.jpg?t=1785839167",
           "lastPlayed": "12 декабря",
           "lastPlayedISO": "2026-12-12"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 45,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
-          "lastPlayed": "11 декабря",
-          "lastPlayedISO": "2026-12-11"
         },
         {
           "title": "Garry's Mod",
@@ -172,18 +172,18 @@
       },
       "htmlRecent": [
         {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 45,
+          "lastPlayed": "13 декабря",
+          "lastPlayedISO": "2026-12-13"
+        },
+        {
           "title": "Besiege",
           "appid": 346010,
           "hours": 0.3,
           "lastPlayed": "12 декабря",
           "lastPlayedISO": "2026-12-12"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 45,
-          "lastPlayed": "11 декабря",
-          "lastPlayedISO": "2026-12-11"
         },
         {
           "title": "Garry's Mod",
@@ -193,13 +193,13 @@
           "lastPlayedISO": "2026-12-10"
         }
       ],
-      "refreshAt": 1797223374110,
+      "refreshAt": 1797235179242,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -646,7 +646,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797223374110,
+      "refreshAt": 1797235179242,
       "networkDegraded": false
     }
   }
