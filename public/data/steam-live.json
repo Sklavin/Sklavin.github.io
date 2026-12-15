@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-15T10:36:05.654Z",
+  "updatedAt": "2026-12-15T13:23:11.560Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
       "libraryCount": 26,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Standard Procedures",
+          "appid": 3585490,
+          "hours": 0.3,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/c8b9465be6bfafb04508483a57dee42696e4efd1/capsule_231x87.jpg?t=1797271228",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/ee05f7ecf526cd8810f84cb2b8d0953ad66c2875/header.jpg?t=1797271228",
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-15"
+        },
         {
           "title": "Arma Reforger",
           "appid": 1874880,
@@ -28,19 +37,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1793811654",
           "lastPlayed": "15 декабря",
           "lastPlayedISO": "2026-12-15"
-        },
-        {
-          "title": "Standard Procedures",
-          "appid": 3585490,
-          "hours": 0.2,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/c8b9465be6bfafb04508483a57dee42696e4efd1/capsule_231x87.jpg?t=1797271228",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/ee05f7ecf526cd8810f84cb2b8d0953ad66c2875/header.jpg?t=1797271228",
-          "lastPlayed": "15 декабря",
-          "lastPlayedISO": "2026-12-15"
         }
       ],
       "library": {
-        "totalHours": 217.2,
+        "totalHours": 217.3,
         "appsWithTime": 63,
         "hoursByAppId": {
           "440": 0.6,
@@ -95,7 +95,7 @@
           "3326230": 1.1,
           "3354750": 8.3,
           "3419430": 6.4,
-          "3585490": 0.2,
+          "3585490": 0.3,
           "3595230": 10.7,
           "3595270": 27.1,
           "3642880": 0.1,
@@ -174,6 +174,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Standard Procedures",
+          "appid": 3585490,
+          "hours": 0.3,
+          "lastPlayed": "сегодня",
+          "lastPlayedISO": "2026-12-15"
+        },
+        {
           "title": "Arma Reforger",
           "appid": 1874880,
           "hours": 45,
@@ -186,22 +193,15 @@
           "hours": 1.6,
           "lastPlayed": "15 декабря",
           "lastPlayedISO": "2026-12-15"
-        },
-        {
-          "title": "Standard Procedures",
-          "appid": 3585490,
-          "hours": 0.2,
-          "lastPlayed": "15 декабря",
-          "lastPlayedISO": "2026-12-15"
         }
       ],
-      "refreshAt": 1797330964638,
+      "refreshAt": 1797340990767,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -648,7 +648,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797330964638,
+      "refreshAt": 1797340990767,
       "networkDegraded": false
     }
   }
