@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-15T07:38:59.787Z",
+  "updatedAt": "2026-12-15T10:36:05.654Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
       "libraryCount": 26,
@@ -17,31 +17,31 @@
           "hours": 45,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
-          "lastPlayed": "13 декабря",
-          "lastPlayedISO": "2026-12-13"
+          "lastPlayed": "15 декабря",
+          "lastPlayedISO": "2026-12-15"
         },
         {
-          "title": "Besiege",
-          "appid": 346010,
-          "hours": 0.3,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/c0baf8adef0b0c7221d0dc1a0ea7672554d6fa21/capsule_231x87.jpg?t=1785839167",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/header.jpg?t=1785839167",
-          "lastPlayed": "12 декабря",
-          "lastPlayedISO": "2026-12-12"
+          "title": "ROB RUN",
+          "appid": 4262460,
+          "hours": 1.6,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/0cef00dbfabf5f15adbf8b18e84cc8ef53dce963/capsule_231x87.jpg?t=1793811654",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1793811654",
+          "lastPlayed": "15 декабря",
+          "lastPlayedISO": "2026-12-15"
         },
         {
-          "title": "Garry's Mod",
-          "appid": 4000,
-          "hours": 8.2,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1776868682",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
-          "lastPlayed": "10 декабря",
-          "lastPlayedISO": "2026-12-10"
+          "title": "Standard Procedures",
+          "appid": 3585490,
+          "hours": 0.2,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/c8b9465be6bfafb04508483a57dee42696e4efd1/capsule_231x87.jpg?t=1797271228",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/ee05f7ecf526cd8810f84cb2b8d0953ad66c2875/header.jpg?t=1797271228",
+          "lastPlayed": "15 декабря",
+          "lastPlayedISO": "2026-12-15"
         }
       ],
       "library": {
-        "totalHours": 216.70000000000002,
-        "appsWithTime": 62,
+        "totalHours": 217.2,
+        "appsWithTime": 63,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
@@ -95,12 +95,13 @@
           "3326230": 1.1,
           "3354750": 8.3,
           "3419430": 6.4,
+          "3585490": 0.2,
           "3595230": 10.7,
           "3595270": 27.1,
           "3642880": 0.1,
           "4001890": 3.3,
           "4131730": 1.6,
-          "4262460": 1.3,
+          "4262460": 1.6,
           "4705510": 1.7,
           "4783780": 14,
           "4809930": 1.1,
@@ -122,6 +123,7 @@
           "2073620": "Arena Breakout: Infinite",
           "2369390": "Far Cry 6",
           "3008130": "Dying Light: The Beast",
+          "3585490": "Standard Procedures",
           "3595230": "Call of Duty®: Modern Warfare® II",
           "4131730": "VHOLUME",
           "4262460": "ROB RUN",
@@ -175,31 +177,31 @@
           "title": "Arma Reforger",
           "appid": 1874880,
           "hours": 45,
-          "lastPlayed": "13 декабря",
-          "lastPlayedISO": "2026-12-13"
+          "lastPlayed": "15 декабря",
+          "lastPlayedISO": "2026-12-15"
         },
         {
-          "title": "Besiege",
-          "appid": 346010,
-          "hours": 0.3,
-          "lastPlayed": "12 декабря",
-          "lastPlayedISO": "2026-12-12"
+          "title": "ROB RUN",
+          "appid": 4262460,
+          "hours": 1.6,
+          "lastPlayed": "15 декабря",
+          "lastPlayedISO": "2026-12-15"
         },
         {
-          "title": "Garry's Mod",
-          "appid": 4000,
-          "hours": 8.2,
-          "lastPlayed": "10 декабря",
-          "lastPlayedISO": "2026-12-10"
+          "title": "Standard Procedures",
+          "appid": 3585490,
+          "hours": 0.2,
+          "lastPlayed": "15 декабря",
+          "lastPlayedISO": "2026-12-15"
         }
       ],
-      "refreshAt": 1797320339138,
+      "refreshAt": 1797330964638,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -646,7 +648,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797320339138,
+      "refreshAt": 1797330964638,
       "networkDegraded": false
     }
   }
