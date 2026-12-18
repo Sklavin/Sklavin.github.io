@@ -1,47 +1,47 @@
 {
-  "updatedAt": "2026-12-18T09:38:55.450Z",
+  "updatedAt": "2026-12-18T12:38:07.745Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
-      "libraryCount": 29,
+      "libraryCount": 32,
       "memberSince": "18 августа",
       "recent": [
         {
-          "title": "Call of Duty®",
-          "appid": 1938090,
-          "hours": 30,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/0ac3cc02398b9db61c8db4fef2e3e1b4b8b66e4b/capsule_231x87.jpg?t=1794591176",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1794591176",
+          "title": "The War of the Worlds: Siberia Playtest",
+          "appid": 5659760,
+          "hours": 0.4,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659760/088366a265ba1e3b9d629c99626649f6633d1c82/capsule_231x87.jpg?t=1796739080",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659760/139c7133579b0778139c3a83f669d3426dac0e96/header.jpg?t=1796739080",
+          "lastPlayed": "18 декабря",
+          "lastPlayedISO": "2026-12-18"
+        },
+        {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 46,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
           "lastPlayed": "18 декабря",
           "lastPlayedISO": "2026-12-18"
         },
         {
           "title": "Standard Procedures",
           "appid": 3585490,
-          "hours": 1.4,
+          "hours": 1.5,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/c8b9465be6bfafb04508483a57dee42696e4efd1/capsule_231x87.jpg?t=1797271228",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/ee05f7ecf526cd8810f84cb2b8d0953ad66c2875/header.jpg?t=1797271228",
-          "lastPlayed": "17 декабря",
-          "lastPlayedISO": "2026-12-17"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 45,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/capsule_231x87.jpg?t=1793882747",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
-          "lastPlayed": "15 декабря",
-          "lastPlayedISO": "2026-12-15"
+          "lastPlayed": "18 декабря",
+          "lastPlayedISO": "2026-12-18"
         }
       ],
       "library": {
-        "totalHours": 219.4,
-        "appsWithTime": 63,
+        "totalHours": 220.9,
+        "appsWithTime": 64,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
@@ -74,7 +74,7 @@
           "1386040": 0,
           "1428100": 0.3,
           "1808500": 1.9,
-          "1874880": 45,
+          "1874880": 46,
           "1890860": 0.1,
           "1898290": 0.2,
           "1913370": 1.1,
@@ -95,7 +95,7 @@
           "3326230": 1.1,
           "3354750": 8.3,
           "3419430": 6.4,
-          "3585490": 1.4,
+          "3585490": 1.5,
           "3595230": 10.7,
           "3595270": 27.1,
           "3642880": 0.1,
@@ -105,7 +105,8 @@
           "4705510": 1.7,
           "4783780": 14,
           "4809930": 1.1,
-          "4963920": 0.8
+          "4963920": 0.8,
+          "5659760": 0.4
         },
         "titleByAppId": {
           "440": "Team Fortress 2",
@@ -127,7 +128,8 @@
           "3595230": "Call of Duty®: Modern Warfare® II",
           "4131730": "VHOLUME",
           "4262460": "ROB RUN",
-          "4963920": "Porthole - Local Port Sharing"
+          "4963920": "Porthole - Local Port Sharing",
+          "5659760": "The War of the Worlds: Siberia Playtest"
         },
         "top": [
           {
@@ -138,7 +140,7 @@
           {
             "appid": 1874880,
             "title": "Arma Reforger",
-            "hours": 45
+            "hours": 46
           },
           {
             "appid": 3354750,
@@ -174,34 +176,34 @@
       },
       "htmlRecent": [
         {
-          "title": "Call of Duty®",
-          "appid": 1938090,
-          "hours": 30,
+          "title": "The War of the Worlds: Siberia Playtest",
+          "appid": 5659760,
+          "hours": 0.4,
+          "lastPlayed": "18 декабря",
+          "lastPlayedISO": "2026-12-18"
+        },
+        {
+          "title": "Arma Reforger",
+          "appid": 1874880,
+          "hours": 46,
           "lastPlayed": "18 декабря",
           "lastPlayedISO": "2026-12-18"
         },
         {
           "title": "Standard Procedures",
           "appid": 3585490,
-          "hours": 1.4,
-          "lastPlayed": "17 декабря",
-          "lastPlayedISO": "2026-12-17"
-        },
-        {
-          "title": "Arma Reforger",
-          "appid": 1874880,
-          "hours": 45,
-          "lastPlayed": "15 декабря",
-          "lastPlayedISO": "2026-12-15"
+          "hours": 1.5,
+          "lastPlayed": "18 декабря",
+          "lastPlayedISO": "2026-12-18"
         }
       ],
-      "refreshAt": 1797586734739,
+      "refreshAt": 1797597486830,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -648,7 +650,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797586734739,
+      "refreshAt": 1797597486830,
       "networkDegraded": false
     }
   }
