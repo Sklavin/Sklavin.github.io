@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-18T15:30:41.097Z",
+  "updatedAt": "2026-12-18T18:34:34.707Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
       "libraryCount": 32,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Far Cry® 3",
+          "appid": 220240,
+          "hours": 0.5,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/ba51d74a29dc4f6167ff9410d5fe8ae42235fd68/capsule_231x87.jpg?t=1785282057",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/3848aafeb6e5cff40cbf6210c34413f3034150da/header.jpg?t=1785282057",
+          "lastPlayed": "18 декабря",
+          "lastPlayedISO": "2026-12-18"
+        },
         {
           "title": "The War of the Worlds: Siberia Playtest",
           "appid": 5659760,
@@ -28,24 +37,16 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874880/header.jpg?t=1793882747",
           "lastPlayed": "18 декабря",
           "lastPlayedISO": "2026-12-18"
-        },
-        {
-          "title": "Standard Procedures",
-          "appid": 3585490,
-          "hours": 1.5,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/c8b9465be6bfafb04508483a57dee42696e4efd1/capsule_231x87.jpg?t=1797271228",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/ee05f7ecf526cd8810f84cb2b8d0953ad66c2875/header.jpg?t=1797271228",
-          "lastPlayed": "18 декабря",
-          "lastPlayedISO": "2026-12-18"
         }
       ],
       "library": {
-        "totalHours": 220.9,
-        "appsWithTime": 64,
+        "totalHours": 221.4,
+        "appsWithTime": 65,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
           "4000": 8.2,
+          "220240": 0.5,
           "225840": 0.1,
           "239140": 6.7,
           "243470": 0.5,
@@ -113,6 +114,7 @@
           "730": "Counter-Strike 2",
           "4000": "Garry's Mod",
           "204450": "Call of Juarez Gunslinger",
+          "220240": "Far Cry® 3",
           "225840": "Sven Co-op",
           "346010": "Besiege",
           "477160": "Human Fall Flat",
@@ -176,6 +178,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Far Cry® 3",
+          "appid": 220240,
+          "hours": 0.5,
+          "lastPlayed": "18 декабря",
+          "lastPlayedISO": "2026-12-18"
+        },
+        {
           "title": "The War of the Worlds: Siberia Playtest",
           "appid": 5659760,
           "hours": 0.4,
@@ -188,22 +197,15 @@
           "hours": 46,
           "lastPlayed": "18 декабря",
           "lastPlayedISO": "2026-12-18"
-        },
-        {
-          "title": "Standard Procedures",
-          "appid": 3585490,
-          "hours": 1.5,
-          "lastPlayed": "18 декабря",
-          "lastPlayedISO": "2026-12-18"
         }
       ],
-      "refreshAt": 1797607840076,
+      "refreshAt": 1797618874017,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -650,7 +652,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797607840076,
+      "refreshAt": 1797618874017,
       "networkDegraded": false
     }
   }
