@@ -316,7 +316,7 @@
     win.style.top = Math.max(8, Math.min(vh - h0 - 60, 52 + (opened % 5) * 26)) + 'px';
     opened++;
     win.innerHTML =
-      '<div class="bar"><div class="name"><svg><use href="#' + iconId + '"/></svg>' + title + '</div>' +
+      `<div class="bar"><div class="name"><svg><use href="#${iconId}"/></svg>${title}</div>` +
       '<div class="btns"><button class="bmin" title="Свернуть"><svg><use href="#i-min"/></svg></button>' +
       '<button class="bmax" title="Развернуть"><svg><use href="#i-max"/></svg></button>' +
       '<button class="close" title="Закрыть"><svg><use href="#i-close"/></svg></button></div></div>' +
