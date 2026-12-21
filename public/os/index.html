@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>miniOS</title>
+<style>
+  :root { color-scheme: dark; --accent: #7aa2f7; --bg1: #0d1117; --bg2: #1a2233; --bg3: #2b1d3a; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #e6edf3; user-select: none; touch-action: none;
+    background: radial-gradient(1200px 800px at 15% 10%, var(--bg2), transparent 60%),
+                radial-gradient(1000px 700px at 85% 90%, var(--bg3), transparent 60%),
+                var(--bg1);
+    transition: background .5s ease;
+  }
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; background: rgba(10,14,20,.55); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px;
+  }
+  .topbar .left { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: background .4s, box-shadow .4s; }
+  .clock { opacity: .85; font-variant-numeric: tabular-nums; }
+
+  .desktop { position: fixed; inset: 38px 0 0 0; z-index: 1; }
+  .icons { position: absolute; top: 18px; left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .icon {
+    width: 84px; padding: 10px 6px; border-radius: 14px; text-align: center; cursor: pointer;
+    font-size: 11px; line-height: 1.3; color: #cbd6e2;
+    transition: background .2s, transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .icon:hover { background: rgba(255,255,255,.07); transform: scale(1.05); }
+  .icon:active { transform: scale(.94); }
+  .icon .glyph { font-size: 26px; display: block; margin-bottom: 5px; }
+
+  .dock {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500;
+    display: flex; gap: 8px; padding: 8px; border-radius: 20px;
+    background: rgba(12,17,25,.65); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.07); box-shadow: 0 12px 34px rgba(0,0,0,.45);
+  }
+  .dock button {
+    width: 46px; height: 46px; border-radius: 13px; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.06); font-size: 22px; color: #fff;
+    transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .2s;
+    display: grid; place-items: center;
+  }
+  .dock button:hover { transform: translateY(-4px) scale(1.06); background: rgba(255,255,255,.12); }
+  .dock button:active { transform: scale(.93); }
+
+  .win {
+    position: absolute; min-width: 260px; border-radius: 16px; overflow: hidden;
+    background: rgba(17,23,33,.92); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    transform-origin: 50% 100%;
+    animation: pop .32s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(.8) translateY(24px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .win.closing { transition: opacity .18s ease, transform .18s ease; opacity: 0; transform: scale(.9) translateY(16px); }
+  .bar {
+    height: 38px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 8px 0 14px; background: rgba(255,255,255,.035);
+    border-bottom: 1px solid rgba(255,255,255,.06); cursor: grab; touch-action: none;
+  }
+  .bar:active { cursor: grabbing; }
+  .bar .name { font-size: 13px; font-weight: 600; opacity: .9; display: flex; align-items: center; gap: 8px; }
+  .bar .btns { display: flex; gap: 6px; }
+  .bar .btns button {
+    width: 26px; height: 26px; border-radius: 8px; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.06); color: #cbd6e2; font-size: 13px;
+    transition: background .15s, transform .2s cubic-bezier(.34,1.56,.64,1);
+    display: grid; place-items: center;
+  }
+  .bar .btns button:hover { background: rgba(255,255,255,.14); transform: scale(1.1); }
+  .bar .btns button:active { transform: scale(.9); }
+  .bar .btns button.close:hover { background: #e0555a; color: #fff; }
+  .body { padding: 12px; }
+
+  .term { width: 430px; height: 300px; display: flex; flex-direction: column; }
+  .term .body { padding: 0; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .out { flex: 1; overflow-y: auto; padding: 10px 12px; font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #a9d1c6; white-space: pre-wrap; word-break: break-word; cursor: text; user-select: text; }
+  .out .cmd { color: #e6edf3; }
+  .out .dim { color: #6b7c8f; }
+  .out .acc { color: var(--accent); }
+  .inrow { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1px solid rgba(255,255,255,.06); font: 12.5px ui-monospace, monospace; }
+  .inrow span { color: var(--accent); }
+  .inrow input { flex: 1; background: none; border: 0; outline: 0; color: #e6edf3; font: inherit; }
+
+  .notes { width: 300px; height: 250px; display: flex; flex-direction: column; }
+  .notes textarea { flex: 1; resize: none; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; color: #e6edf3; padding: 10px; font: 13px/1.5 system-ui, sans-serif; outline: 0; user-select: text; }
+  .notes textarea:focus { border-color: var(--accent); }
+
+  .snake { width: 300px; }
+  .snake .body { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .snake canvas { border-radius: 12px; background: rgba(0,0,0,.35); width: 264px; height: 264px; touch-action: none; }
+  .snake .row { display: flex; width: 100%; justify-content: space-between; font-size: 12px; opacity: .8; padding: 0 4px; }
+  .snake .pad { display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; justify-content: center; }
+  .snake .pad button { height: 38px; border-radius: 10px; border: 0; background: rgba(255,255,255,.07); color: #e6edf3; font-size: 15px; cursor: pointer; }
+  .snake .pad button:active { background: rgba(255,255,255,.16); }
+  .snake .pad .sp { visibility: hidden; }
+
+  .themes { width: 290px; }
+  .themes .body { display: flex; flex-direction: column; gap: 8px; }
+  .themes p { margin: 0 0 4px; font-size: 12px; opacity: .6; line-height: 1.5; }
+  .themes button {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.04);
+    color: #e6edf3; font: 13px system-ui, sans-serif; cursor: pointer; text-align: left;
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, border-color .2s;
+  }
+  .themes button:hover { background: rgba(255,255,255,.09); transform: translateX(3px); }
+  .themes button.on { border-color: var(--accent); }
+  .sw { width: 22px; height: 22px; border-radius: 7px; flex: none; border: 1px solid rgba(255,255,255,.15); }
+  @media (max-width: 520px) {
+    .term { width: calc(100vw - 24px); height: 280px; }
+    .notes, .snake, .themes { width: min(320px, calc(100vw - 24px)); }
+    .icons { flex-direction: row; flex-wrap: wrap; width: 150px; top: 8px; left: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="left"><span class="dot"></span> miniOS</div>
+  <div class="clock" id="clock">--:--</div>
+</div>
+<div class="desktop" id="desktop">
+  <div class="icons">
+    <div class="icon" data-app="term"><span class="glyph">🖥️</span>Терминал</div>
+    <div class="icon" data-app="notes"><span class="glyph">📝</span>Заметки</div>
+    <div class="icon" data-app="snake"><span class="glyph">🎮</span>Змейка</div>
+  </div>
+</div>
+<div class="dock">
+  <button data-app="term" title="Терминал">🖥️</button>
+  <button data-app="notes" title="Заметки">📝</button>
+  <button data-app="snake" title="Змейка">🎮</button>
+  <button data-app="themes" title="Темы">🎨</button>
+</div>
+<script>
+(() => {
+  const desktop = document.getElementById('desktop');
+  const clock = document.getElementById('clock');
+  let z = 10;
+  const wins = {};
+
+  function tick() {
+    const d = new Date();
+    clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 10000);
+
+  const themes = [
+    { name: 'ночной океан', accent: '#7aa2f7', bg1: '#0d1117', bg2: '#1a2233', bg3: '#2b1d3a', sw: 'linear-gradient(135deg,#1a2233,#7aa2f7)' },
+    { name: 'тёмный лес', accent: '#6fe0c8', bg1: '#08120f', bg2: '#12302a', bg3: '#2a2a1a', sw: 'linear-gradient(135deg,#12302a,#6fe0c8)' },
+    { name: 'закат', accent: '#f2a65a', bg1: '#120c12', bg2: '#3a1f2b', bg3: '#1c2340', sw: 'linear-gradient(135deg,#3a1f2b,#f2a65a)' },
+    { name: 'пепел', accent: '#c7d2e0', bg1: '#0b0d10', bg2: '#232830', bg3: '#15171b', sw: 'linear-gradient(135deg,#232830,#c7d2e0)' },
+  ];
+
+  function makeWindow(title, appId, html, opts) {
+    const w = document.createElement('div');
+    w.className = 'win ' + (opts && opts.cls || '');
+    const dw = (opts && opts.w) || 330;
+    w.style.width = dw + 'px';
+    const maxX = Math.max(8, window.innerWidth - Math.min(dw, window.innerWidth - 16) - 8);
+    const maxY = Math.max(44, window.innerHeight - 300);
+    w.style.left = Math.round(8 + Math.random() * Math.min(maxX - 8, 160)) + 'px';
+    w.style.top = Math.round(46 + Math.random() * Math.min(maxY - 46, 120)) + 'px';
+    w.style.zIndex = ++z;
+    w.innerHTML = '<div class="bar"><div class="name">' + title + '</div><div class="btns">' +
+      '<button class="min" title="Свернуть">–</button><button class="close" title="Закрыть">×</button></div></div>' +
+      '<div class="body">' + html + '</div>';
+    desktop.appendChild(w);
+    w.addEventListener('pointerdown', () => { w.style.zIndex = ++z; }, true);
+
+    const bar = w.querySelector('.bar');
+    let drag = null;
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      bar.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, left: w.offsetLeft, top: w.offsetTop };
+    });
+    bar.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const nx = Math.min(window.innerWidth - 60, Math.max(-w.offsetWidth + 60, drag.left + e.clientX - drag.x));
+      const ny = Math.min(window.innerHeight - 80, Math.max(0, drag.top + e.clientY - drag.y));
+      w.style.left = nx + 'px'; w.style.top = ny + 'px';
+    });
+    const endDrag = () => { drag = null; };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    function closeWin() {
+      w.classList.add('closing');
+      if (opts && opts.onClose) opts.onClose();
+      delete wins[appId];
+      setTimeout(() => w.remove(), 180);
+    }
+    w.querySelector('.close').addEventListener('click', closeWin);
+    w.querySelector('.min').addEventListener('click', () => {
+      w.style.display = 'none';
+      if (opts && opts.onMin) opts.onMin();
+    });
+    wins[appId] = { el: w, close: closeWin };
+    return w;
+  }
+
+  function openTerm() {
+    if (wins.term) { wins.term.el.style.display = 'block'; wins.term.el.style.zIndex = ++z; return; }
+    const w = makeWindow('Терминал', 'term', '<div class="out" id="tout"></div><div class="inrow"><span id="prompt">~$</span><input id="tin" autocomplete="off" spellcheck="false"></div>', { cls: 'term', w: 430, h: 300 });
+    const out = w.querySelector('.out');
+    const input = w.querySelector('#tin');
+    const print = (t, cls) => {
+      const d = document.createElement('div');
+      if (cls) d.className = cls;
+      d.textContent = t;
+      out.appendChild(d);
+      out.scrollTop = out.scrollHeight;
+    };
+    print('miniOS shell, версия 0.1', 'dim');
+    print('введи "help", чтобы увидеть команды', 'dim');
+    print('');
+    const fs = {
+      'readme.txt': 'miniOS - демо-система в браузере.\nздесь можно двигать окна, писать заметки и играть в змейку.',
+      'todo.txt': '- доделать Cosmic Signals\n- обновить NetZapret до 1.13.0\n- не забыть про сон',
+    };
+    const hist = [];
+    let hi = -1;
+    const commands = {
+      help: () => 'команды: help, ls, cat <файл>, echo <текст>, whoami, date, neofetch, ps, open <терминал|заметки|змейка|темы>, clear, sudo',
+      ls: () => Object.keys(fs).join('   '),
+      cat: (a) => {
+        const f = a[0];
+        if (!f) return 'укажи файл: cat readme.txt';
+        return fs[f] ? fs[f] : 'нет такого файла: ' + f;
+      },
+      echo: (a) => a.join(' '),
+      whoami: () => 'vlad@minios',
+      date: () => new Date().toString(),
+      ps: () => 'PID  CMD\n1    init\n42   window-manager\n77   terminal',
+      open: (a) => {
+        const map = { 'терминал': 'term', 'заметки': 'notes', 'змейка': 'snake', 'темы': 'themes', 'game': 'snake' };
+        const id = map[a[0]];
+        if (!id) return 'что открыть? терминал, заметки, змейка, темы';
+        if (id === 'term') return 'терминал уже открыт';
+        openApp(id);
+        return 'открываю: ' + a[0];
+      },
+      clear: () => { out.innerHTML = ''; return null; },
+      sudo: () => 'ты и так тут главный',
+    };
+    commands.neofetch = () => [
+      '      ▲▲▲        vlad@minios',
+      '     ▲   ▲       ------------',
+      '    ▲  ●  ▲      OS: miniOS 0.1',
+      '    ▲ ▲▲▲ ▲      Shell: js',
+      '   ▲       ▲     WM: window-manager',
+      '   ▲       ▲     CPU: Ryzen 7 5800X',
+      '    ▲     ▲      GPU: RX 6900 XT',
+      '     ▲▲▲▲▲       Uptime: ' + Math.floor(performance.now() / 1000) + 's',
+    ].join('\n');
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const raw = input.value.trim();
+        input.value = '';
+        print('~$ ' + raw, 'cmd');
+        if (!raw) return;
+        hist.push(raw); hi = hist.length;
+        const parts = raw.split(/\s+/);
+        const cmd = parts.shift().toLowerCase();
+        const fn = commands[cmd];
+        if (!fn) { print('команда не найдена: ' + cmd + ' (попробуй help)', 'dim'); return; }
+        const res = fn(parts);
+        if (res !== null && res !== undefined) print(res);
+        print('');
+      } else if (e.key === 'ArrowUp') {
+        if (hi > 0) { hi--; input.value = hist[hi]; }
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; }
+        e.preventDefault();
+      }
+    });
+    w.addEventListener('pointerdown', () => { setTimeout(() => input.focus(), 0); });
+    setTimeout(() => input.focus(), 80);
+  }
+
+  function openNotes() {
+    if (wins.notes) { wins.notes.el.style.display = 'block'; wins.notes.el.style.zIndex = ++z; return; }
+    const w = makeWindow('Заметки', 'notes', '<textarea placeholder="пиши сюда..."></textarea>', { cls: 'notes', w: 300, h: 250 });
+    const ta = w.querySelector('textarea');
+    try { ta.value = localStorage.getItem('minios_notes') || ''; } catch (err) {}
+    ta.addEventListener('input', () => { try { localStorage.setItem('minios_notes', ta.value); } catch (err) {} });
+  }
+
+  function openSnake() {
+    if (wins.snake) { wins.snake.el.style.display = 'block'; wins.snake.el.style.zIndex = ++z; return; }
+    const padHtml = '<div class="pad"><i class="sp"></i><button data-d="up">▲</button><i class="sp"></i>' +
+      '<button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button></div>';
+    const w = makeWindow('Змейка', 'snake',
+      '<div class="row"><span id="sScore">счёт: 0</span><span id="sBest">рекорд: 0</span></div>' +
+      '<canvas id="sc" width="264" height="264"></canvas>' + padHtml +
+      '<span style="font-size:11px;opacity:.5">стрелки, wasd или кнопки</span>',
+      { cls: 'snake', w: 300 });
+    const cv = w.querySelector('#sc');
+    const g = cv.getContext('2d');
+    const scoreEl = w.querySelector('#sScore');
+    const bestEl = w.querySelector('#sBest');
+    const N = 13, S = 264 / N;
+    const snake = { body: [{ x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }], dir: { x: 1, y: 0 }, next: { x: 1, y: 0 }, food: { x: 9, y: 6 }, score: 0, alive: true, acc: 0, timer: null, last: 0 };
+    let stored = 0;
+    try { stored = parseInt(localStorage.getItem('minios_snake') || '0', 10) || 0; } catch (err) {}
+    bestEl.textContent = 'рекорд: ' + stored;
+
+    function placeFood() {
+      for (let i = 0; i < 100; i++) {
+        const p = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) };
+        if (!snake.body.some(s => s.x === p.x && s.y === p.y)) { snake.food = p; return; }
+      }
+    }
+    function reset() {
+      snake.body = [{ x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }];
+      snake.dir = { x: 1, y: 0 }; snake.next = { x: 1, y: 0 };
+      snake.score = 0; snake.alive = true; snake.acc = 0;
+      placeFood();
+      scoreEl.textContent = 'счёт: 0';
+    }
+    function setDir(nx, ny) {
+      if (nx === -snake.dir.x && ny === -snake.dir.y) return;
+      snake.next = { x: nx, y: ny };
+      if (!snake.alive) { reset(); }
+    }
+    function step() {
+      if (!snake.alive) return;
+      snake.dir = snake.next;
+      const head = { x: snake.body[0].x + snake.dir.x, y: snake.body[0].y + snake.dir.y };
+      if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || snake.body.some((s, i) => i < snake.body.length - 1 && s.x === head.x && s.y === head.y)) {
+        snake.alive = false;
+        if (snake.score > stored) { stored = snake.score; bestEl.textContent = 'рекорд: ' + stored; try { localStorage.setItem('minios_snake', String(stored)); } catch (err) {} }
+        return;
+      }
+      snake.body.unshift(head);
+      if (head.x === snake.food.x && head.y === snake.food.y) {
+        snake.score++;
+        scoreEl.textContent = 'счёт: ' + snake.score;
+        placeFood();
+      } else {
+        snake.body.pop();
+      }
+    }
+    function draw() {
+      g.clearRect(0, 0, 264, 264);
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        g.fillStyle = (i + j) % 2 ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.035)';
+        g.fillRect(i * S, j * S, S, S);
+      }
+      const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7aa2f7';
+      g.fillStyle = acc;
+      snake.body.forEach((s, i) => {
+        g.globalAlpha = i === 0 ? 1 : Math.max(0.35, 0.9 - i * 0.05);
+        g.beginPath();
+        g.roundRect(s.x * S + 1.5, s.y * S + 1.5, S - 3, S - 3, 5);
+        g.fill();
+      });
+      g.globalAlpha = 1;
+      g.fillStyle = '#f2a65a';
+      g.beginPath();
+      g.arc(snake.food.x * S + S / 2, snake.food.y * S + S / 2, S * 0.32, 0, Math.PI * 2);
+      g.fill();
+      if (!snake.alive) {
+        g.fillStyle = 'rgba(8,11,16,.72)';
+        g.fillRect(0, 0, 264, 264);
+        g.fillStyle = '#e6edf3';
+        g.textAlign = 'center';
+        g.font = '600 18px system-ui, sans-serif';
+        g.fillText('конец', 132, 120);
+        g.font = '12px system-ui, sans-serif';
+        g.fillStyle = 'rgba(230,237,243,.7)';
+        g.fillText('счёт: ' + snake.score + '. нажми стрелку или кнопку', 132, 146);
+      }
+    }
+    function loop(t) {
+      if (!snake.last) snake.last = t;
+      snake.acc += t - snake.last;
+      snake.last = t;
+      const speed = Math.max(85, 160 - snake.score * 6);
+      while (snake.acc >= speed) { snake.acc -= speed; step(); }
+      draw();
+      snake.timer = requestAnimationFrame(loop);
+    }
+    snake.timer = requestAnimationFrame(loop);
+    w.querySelectorAll('.pad button').forEach(b => {
+      b.addEventListener('click', () => {
+        const d = b.dataset.d;
+        if (d === 'up') setDir(0, -1);
+        if (d === 'down') setDir(0, 1);
+        if (d === 'left') setDir(-1, 0);
+        if (d === 'right') setDir(1, 0);
+      });
+    });
+    let tx = 0, ty = 0;
+    cv.addEventListener('pointerdown', (e) => { tx = e.clientX; ty = e.clientY; });
+    cv.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - tx, dy = e.clientY - ty;
+      if (Math.abs(dx) < 14 && Math.abs(dy) < 14) { if (!snake.alive) reset(); return; }
+      if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
+      else setDir(0, dy > 0 ? 1 : -1);
+    });
+  }
+
+  function applyTheme(i) {
+    const t = themes[i];
+    const r = document.documentElement.style;
+    r.setProperty('--accent', t.accent);
+    r.setProperty('--bg1', t.bg1);
+    r.setProperty('--bg2', t.bg2);
+    r.setProperty('--bg3', t.bg3);
+    try { localStorage.setItem('minios_theme', String(i)); } catch (err) {}
+  }
+  function openThemes() {
+    if (wins.themes) { wins.themes.el.style.display = 'block'; wins.themes.el.style.zIndex = ++z; return; }
+    let cur = 0;
+    try { cur = parseInt(localStorage.getItem('minios_theme') || '0', 10) || 0; } catch (err) {}
+    const btns = themes.map((t, i) =>
+      '<button data-i="' + i + '" class="' + (i === cur ? 'on' : '') + '"><span class="sw" style="background:' + t.sw + '"></span>' + t.name + '</button>'
+    ).join('');
+    const w = makeWindow('Темы', 'themes', '<p>выбери настроение рабочего стола</p>' + btns, { cls: 'themes', w: 290 });
+    w.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        w.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        applyTheme(parseInt(b.dataset.i, 10));
+      });
+    });
+  }
+
+  function openApp(id) {
+    if (id === 'term') openTerm();
+    if (id === 'notes') openNotes();
+    if (id === 'snake') openSnake();
+    if (id === 'themes') openThemes();
+  }
+  document.querySelectorAll('[data-app]').forEach(el => {
+    el.addEventListener('click', () => openApp(el.dataset.app));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const sn = wins.snake;
+    if (!sn || sn.el.style.display === 'none') return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const k = e.key.toLowerCase();
+    let d = null;
+    if (k === 'arrowup' || k === 'w') d = 'up';
+    if (k === 'arrowdown' || k === 's') d = 'down';
+    if (k === 'arrowleft' || k === 'a') d = 'left';
+    if (k === 'arrowright' || k === 'd') d = 'right';
+    if (!d) return;
+    e.preventDefault();
+    const btn = sn.el.querySelector('.pad button[data-d="' + d + '"]');
+    if (btn) btn.click();
+  });
+
+  let savedTheme = 0;
+  try { savedTheme = parseInt(localStorage.getItem('minios_theme') || '0', 10) || 0; } catch (err) {}
+  applyTheme(themes[savedTheme] ? savedTheme : 0);
+  setTimeout(() => openTerm(), 250);
+})();
+</script>
+</body>
+</html>
