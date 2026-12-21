@@ -12,27 +12,56 @@ function tick() {
 tick(); setInterval(tick, 15000);
 
 const themes = [
-  { name: 'Шалфей', accent: '#78b9a8', bg1: '#0a0d12', bg2: '#16202b', bg3: '#261c2e', sw: 'linear-gradient(135deg,#16202b,#78b9a8)' },
-  { name: 'Тёплый янтарь', accent: '#d9a05b', bg1: '#100d0c', bg2: '#2e2118', bg3: '#1c1f2b', sw: 'linear-gradient(135deg,#2e2118,#d9a05b)' },
-  { name: 'Сливовый вечер', accent: '#b28fd6', bg1: '#0d0b12', bg2: '#241b33', bg3: '#1a2230', sw: 'linear-gradient(135deg,#241b33,#b28fd6)' },
-  { name: 'Холодный лёд', accent: '#8ab4e8', bg1: '#090d13', bg2: '#16212f', bg3: '#101a24', sw: 'linear-gradient(135deg,#16212f,#8ab4e8)' },
+  {
+    name: 'OLED', mode: 'dark',
+    sw: 'linear-gradient(135deg,#000 45%,#f1f1f0 45%)',
+    accent: '#e9e9e7', accentSoft: 'rgba(255,255,255,.1)', onAccent: '#111111',
+    bg1: '#000000', bg2: '#080808', bg3: '#101010',
+    ink: '#f1f1f0', inkDim: '#9b9b9a', inkFaint: '#5e5e5d',
+    panel: 'rgba(13,13,13,.95)', panel2: 'rgba(255,255,255,.04)',
+    hover: 'rgba(255,255,255,.07)', line: 'rgba(255,255,255,.09)', lineStrong: 'rgba(255,255,255,.2)',
+  },
+  {
+    name: 'Тёмная', mode: 'dark',
+    sw: 'linear-gradient(135deg,#16171a 45%,#d8d4cc 45%)',
+    accent: '#d8d4cc', accentSoft: 'rgba(255,255,255,.1)', onAccent: '#16171a',
+    bg1: '#101113', bg2: '#1a1c1f', bg3: '#232528',
+    ink: '#ece9e2', inkDim: '#9c9a95', inkFaint: '#62615e',
+    panel: 'rgba(26,28,31,.95)', panel2: 'rgba(255,255,255,.045)',
+    hover: 'rgba(255,255,255,.075)', line: 'rgba(255,255,255,.09)', lineStrong: 'rgba(255,255,255,.2)',
+  },
+  {
+    name: 'Светлая', mode: 'light',
+    sw: 'linear-gradient(135deg,#ecebe7 45%,#26262a 45%)',
+    accent: '#232326', accentSoft: 'rgba(0,0,0,.08)', onAccent: '#f5f4f1',
+    bg1: '#ecebe7', bg2: '#e4e2dc', bg3: '#dbd8d1',
+    ink: '#1d1d20', inkDim: '#5c5c60', inkFaint: '#8c8c90',
+    panel: 'rgba(251,250,248,.95)', panel2: 'rgba(0,0,0,.04)',
+    hover: 'rgba(0,0,0,.06)', line: 'rgba(0,0,0,.1)', lineStrong: 'rgba(0,0,0,.22)',
+  },
 ];
 let themeIdx = 0;
 try { themeIdx = parseInt(localStorage.getItem('minios_theme') || '0', 10) || 0; } catch (e) {}
 if (!themes[themeIdx]) themeIdx = 0;
-function hexA(hex, a) {
-  const h = hex.replace('#', '');
-  const n = parseInt(h, 16);
-  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
-}
+
 function applyTheme(i) {
   const t = themes[i];
   const r = document.documentElement.style;
   r.setProperty('--accent', t.accent);
-  r.setProperty('--accent-soft', hexA(t.accent, .15));
+  r.setProperty('--accent-soft', t.accentSoft);
+  r.setProperty('--on-accent', t.onAccent);
   r.setProperty('--bg1', t.bg1);
   r.setProperty('--bg2', t.bg2);
   r.setProperty('--bg3', t.bg3);
+  r.setProperty('--ink', t.ink);
+  r.setProperty('--ink-dim', t.inkDim);
+  r.setProperty('--ink-faint', t.inkFaint);
+  r.setProperty('--panel', t.panel);
+  r.setProperty('--panel2', t.panel2);
+  r.setProperty('--hover', t.hover);
+  r.setProperty('--line', t.line);
+  r.setProperty('--line-strong', t.lineStrong);
+  document.documentElement.style.colorScheme = t.mode;
   themeIdx = i;
   try { localStorage.setItem('minios_theme', String(i)); } catch (e) {}
 }
