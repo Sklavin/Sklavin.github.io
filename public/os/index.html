@@ -16,137 +16,170 @@
                 var(--bg1);
     transition: background .5s ease;
   }
+  svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 500;
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 14px; background: rgba(10,14,20,.55); backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px;
   }
-  .topbar .left { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .5px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: background .4s, box-shadow .4s; }
-  .clock { opacity: .85; font-variant-numeric: tabular-nums; }
+  .topbar .left { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: .5px; }
+  .mark { width: 16px; height: 16px; color: var(--accent); transition: color .4s; }
+  .mark svg { width: 16px; height: 16px; stroke-width: 2; }
+  .clock { opacity: .8; font-variant-numeric: tabular-nums; }
 
   .desktop { position: fixed; inset: 38px 0 0 0; z-index: 1; }
-  .icons { position: absolute; top: 18px; left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .icons { position: absolute; top: 16px; left: 14px; display: flex; flex-direction: column; gap: 4px; }
   .icon {
-    width: 84px; padding: 10px 6px; border-radius: 14px; text-align: center; cursor: pointer;
-    font-size: 11px; line-height: 1.3; color: #cbd6e2;
-    transition: background .2s, transform .25s cubic-bezier(.34,1.56,.64,1);
+    width: 88px; padding: 10px 6px 8px; border-radius: 14px; text-align: center; cursor: pointer;
+    font-size: 11.5px; line-height: 1.3; color: #cbd6e2;
+    transition: background .18s, transform .25s cubic-bezier(.34,1.56,.64,1);
   }
+  .icon svg { width: 30px; height: 30px; margin: 0 auto 6px; }
   .icon:hover { background: rgba(255,255,255,.07); transform: scale(1.05); }
   .icon:active { transform: scale(.94); }
-  .icon .glyph { font-size: 26px; display: block; margin-bottom: 5px; }
 
   .dock {
     position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500;
-    display: flex; gap: 8px; padding: 8px; border-radius: 20px;
+    display: flex; gap: 6px; padding: 7px; border-radius: 20px;
     background: rgba(12,17,25,.65); backdrop-filter: blur(16px);
     border: 1px solid rgba(255,255,255,.07); box-shadow: 0 12px 34px rgba(0,0,0,.45);
   }
   .dock button {
-    width: 46px; height: 46px; border-radius: 13px; border: 0; cursor: pointer;
-    background: rgba(255,255,255,.06); font-size: 22px; color: #fff;
-    transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .2s;
+    width: 46px; height: 46px; border-radius: 14px; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.055); color: #dbe5f0;
+    transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, color .18s;
     display: grid; place-items: center;
   }
-  .dock button:hover { transform: translateY(-4px) scale(1.06); background: rgba(255,255,255,.12); }
+  .dock button svg { width: 22px; height: 22px; }
+  .dock button:hover { transform: translateY(-4px) scale(1.06); background: rgba(255,255,255,.12); color: var(--accent); }
   .dock button:active { transform: scale(.93); }
 
   .win {
-    position: absolute; min-width: 260px; border-radius: 16px; overflow: hidden;
+    position: absolute; max-width: calc(100vw - 16px); border-radius: 16px; overflow: hidden;
     background: rgba(17,23,33,.92); backdrop-filter: blur(18px);
     border: 1px solid rgba(255,255,255,.08);
     box-shadow: 0 24px 60px rgba(0,0,0,.5);
     transform-origin: 50% 100%;
     animation: pop .32s cubic-bezier(.34,1.56,.64,1);
+    transition: border-color .2s;
   }
-  @keyframes pop { from { opacity: 0; transform: scale(.8) translateY(24px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-  .win.closing { transition: opacity .18s ease, transform .18s ease; opacity: 0; transform: scale(.9) translateY(16px); }
+  .win.focus { border-color: rgba(255,255,255,.17); }
+  @keyframes pop { from { opacity: 0; transform: scale(.82) translateY(22px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .win.closing { transition: opacity .18s ease, transform .18s ease; opacity: 0; transform: scale(.9) translateY(14px); }
   .bar {
-    height: 38px; display: flex; align-items: center; justify-content: space-between;
+    height: 40px; display: flex; align-items: center; justify-content: space-between;
     padding: 0 8px 0 14px; background: rgba(255,255,255,.035);
     border-bottom: 1px solid rgba(255,255,255,.06); cursor: grab; touch-action: none;
   }
   .bar:active { cursor: grabbing; }
-  .bar .name { font-size: 13px; font-weight: 600; opacity: .9; display: flex; align-items: center; gap: 8px; }
-  .bar .btns { display: flex; gap: 6px; }
+  .bar .name { font-size: 13px; font-weight: 600; color: #dbe5f0; display: flex; align-items: center; gap: 8px; }
+  .bar .name svg { width: 15px; height: 15px; opacity: .7; }
+  .bar .btns { display: flex; gap: 5px; }
   .bar .btns button {
-    width: 26px; height: 26px; border-radius: 8px; border: 0; cursor: pointer;
-    background: rgba(255,255,255,.06); color: #cbd6e2; font-size: 13px;
-    transition: background .15s, transform .2s cubic-bezier(.34,1.56,.64,1);
+    width: 28px; height: 28px; border-radius: 9px; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.05); color: #b9c6d6; padding: 0;
+    transition: background .15s, color .15s, transform .2s cubic-bezier(.34,1.56,.64,1);
     display: grid; place-items: center;
   }
-  .bar .btns button:hover { background: rgba(255,255,255,.14); transform: scale(1.1); }
+  .bar .btns button svg { width: 14px; height: 14px; stroke-width: 2; }
+  .bar .btns button:hover { background: rgba(255,255,255,.13); color: #fff; transform: scale(1.08); }
   .bar .btns button:active { transform: scale(.9); }
   .bar .btns button.close:hover { background: #e0555a; color: #fff; }
   .body { padding: 12px; }
 
-  .term { width: 430px; height: 300px; display: flex; flex-direction: column; }
+  .term { width: 440px; height: 310px; display: flex; flex-direction: column; }
   .term .body { padding: 0; flex: 1; display: flex; flex-direction: column; min-height: 0; }
-  .out { flex: 1; overflow-y: auto; padding: 10px 12px; font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #a9d1c6; white-space: pre-wrap; word-break: break-word; cursor: text; user-select: text; }
+  .out { flex: 1; overflow-y: auto; padding: 12px 14px; font: 12.5px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #a9d1c6; white-space: pre-wrap; word-break: break-word; cursor: text; user-select: text; }
   .out .cmd { color: #e6edf3; }
-  .out .dim { color: #6b7c8f; }
-  .out .acc { color: var(--accent); }
-  .inrow { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1px solid rgba(255,255,255,.06); font: 12.5px ui-monospace, monospace; }
-  .inrow span { color: var(--accent); }
+  .out .dim { color: #667789; }
+  .inrow { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid rgba(255,255,255,.06); font: 12.5px ui-monospace, monospace; }
+  .inrow span { color: var(--accent); transition: color .4s; }
   .inrow input { flex: 1; background: none; border: 0; outline: 0; color: #e6edf3; font: inherit; }
 
-  .notes { width: 300px; height: 250px; display: flex; flex-direction: column; }
-  .notes textarea { flex: 1; resize: none; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; color: #e6edf3; padding: 10px; font: 13px/1.5 system-ui, sans-serif; outline: 0; user-select: text; }
+  .notes { width: 310px; height: 260px; display: flex; flex-direction: column; }
+  .notes .body { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+  .notes textarea { flex: 1; resize: none; background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.07); border-radius: 11px; color: #e6edf3; padding: 10px 11px; font: 13px/1.5 system-ui, sans-serif; outline: 0; user-select: text; transition: border-color .2s; }
   .notes textarea:focus { border-color: var(--accent); }
+  .notes .state { font-size: 11px; opacity: .4; display: flex; align-items: center; gap: 5px; }
+  .notes .state svg { width: 12px; height: 12px; }
 
   .snake { width: 300px; }
   .snake .body { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .snake canvas { border-radius: 12px; background: rgba(0,0,0,.35); width: 264px; height: 264px; touch-action: none; }
-  .snake .row { display: flex; width: 100%; justify-content: space-between; font-size: 12px; opacity: .8; padding: 0 4px; }
-  .snake .pad { display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; justify-content: center; }
-  .snake .pad button { height: 38px; border-radius: 10px; border: 0; background: rgba(255,255,255,.07); color: #e6edf3; font-size: 15px; cursor: pointer; }
-  .snake .pad button:active { background: rgba(255,255,255,.16); }
+  .snake canvas { border-radius: 12px; background: rgba(0,0,0,.32); width: 264px; height: 264px; touch-action: none; display: block; }
+  .snake .row { display: flex; width: 100%; justify-content: space-between; font-size: 12px; opacity: .78; padding: 0 4px; }
+  .snake .pad { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; justify-content: center; }
+  .snake .pad button { height: 38px; border-radius: 11px; border: 0; background: rgba(255,255,255,.065); color: #dbe5f0; cursor: pointer; display: grid; place-items: center; transition: background .15s, transform .18s cubic-bezier(.34,1.56,.64,1); }
+  .snake .pad button svg { width: 15px; height: 15px; }
+  .snake .pad button:hover { background: rgba(255,255,255,.12); }
+  .snake .pad button:active { background: rgba(255,255,255,.18); transform: scale(.92); }
   .snake .pad .sp { visibility: hidden; }
+  .snake .tip { font-size: 11px; opacity: .42; }
 
-  .themes { width: 290px; }
-  .themes .body { display: flex; flex-direction: column; gap: 8px; }
-  .themes p { margin: 0 0 4px; font-size: 12px; opacity: .6; line-height: 1.5; }
+  .themes { width: 292px; }
+  .themes .body { display: flex; flex-direction: column; gap: 7px; }
+  .themes p { margin: 0 0 4px; font-size: 12px; opacity: .55; line-height: 1.5; }
   .themes button {
     display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.04);
-    color: #e6edf3; font: 13px system-ui, sans-serif; cursor: pointer; text-align: left;
-    transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, border-color .2s;
+    border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.035);
+    color: #dbe5f0; font: 13px system-ui, sans-serif; cursor: pointer; text-align: left;
+    transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, border-color .2s;
   }
-  .themes button:hover { background: rgba(255,255,255,.09); transform: translateX(3px); }
+  .themes button:hover { background: rgba(255,255,255,.08); transform: translateX(3px); }
   .themes button.on { border-color: var(--accent); }
+  .themes .txt { flex: 1; }
+  .themes .check { width: 15px; height: 15px; color: var(--accent); opacity: 0; transition: opacity .2s; }
+  .themes button.on .check { opacity: 1; }
   .sw { width: 22px; height: 22px; border-radius: 7px; flex: none; border: 1px solid rgba(255,255,255,.15); }
   @media (max-width: 520px) {
-    .term { width: calc(100vw - 24px); height: 280px; }
-    .notes, .snake, .themes { width: min(320px, calc(100vw - 24px)); }
-    .icons { flex-direction: row; flex-wrap: wrap; width: 150px; top: 8px; left: 8px; }
+    .term { width: calc(100vw - 16px); height: 290px; }
+    .notes, .snake, .themes { width: min(320px, calc(100vw - 16px)); }
+    .icons { flex-direction: row; gap: 2px; top: 6px; left: 6px; }
+    .icon { width: 78px; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+  <symbol id="i-snake" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" style="fill:currentColor;stroke:none"/><circle cx="17.5" cy="14" r="1" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="i-themes" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1 2.2-2 0-1.7.6-2.4 2-2.4H18a3.5 3.5 0 0 0 3.5-3.5C21.5 7.4 17.2 3 12 3z"/><circle cx="7.8" cy="11.2" r="1.1" style="fill:currentColor;stroke:none"/><circle cx="11.5" cy="7.6" r="1.1" style="fill:currentColor;stroke:none"/><circle cx="15.8" cy="9.6" r="1.1" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2.8l8.2 9.2-8.2 9.2L3.8 12z"/></symbol>
+</svg>
+
 <div class="topbar">
-  <div class="left"><span class="dot"></span> miniOS</div>
+  <div class="left"><span class="mark"><svg><use href="#i-diamond"/></svg></span> miniOS</div>
   <div class="clock" id="clock">--:--</div>
 </div>
 <div class="desktop" id="desktop">
   <div class="icons">
-    <div class="icon" data-app="term"><span class="glyph">🖥️</span>Терминал</div>
-    <div class="icon" data-app="notes"><span class="glyph">📝</span>Заметки</div>
-    <div class="icon" data-app="snake"><span class="glyph">🎮</span>Змейка</div>
+    <div class="icon" data-app="term"><svg><use href="#i-term"/></svg>Терминал</div>
+    <div class="icon" data-app="notes"><svg><use href="#i-notes"/></svg>Заметки</div>
+    <div class="icon" data-app="snake"><svg><use href="#i-snake"/></svg>Змейка</div>
   </div>
 </div>
 <div class="dock">
-  <button data-app="term" title="Терминал">🖥️</button>
-  <button data-app="notes" title="Заметки">📝</button>
-  <button data-app="snake" title="Змейка">🎮</button>
-  <button data-app="themes" title="Темы">🎨</button>
+  <button data-app="term" title="Терминал"><svg><use href="#i-term"/></svg></button>
+  <button data-app="notes" title="Заметки"><svg><use href="#i-notes"/></svg></button>
+  <button data-app="snake" title="Змейка"><svg><use href="#i-snake"/></svg></button>
+  <button data-app="themes" title="Темы"><svg><use href="#i-themes"/></svg></button>
 </div>
 <script>
 (() => {
   const desktop = document.getElementById('desktop');
   const clock = document.getElementById('clock');
-  let z = 10;
   const wins = {};
+  let z = 10;
+  let opened = 0;
 
   function tick() {
     const d = new Date();
@@ -161,21 +194,32 @@
     { name: 'пепел', accent: '#c7d2e0', bg1: '#0b0d10', bg2: '#232830', bg3: '#15171b', sw: 'linear-gradient(135deg,#232830,#c7d2e0)' },
   ];
 
-  function makeWindow(title, appId, html, opts) {
-    const w = document.createElement('div');
-    w.className = 'win ' + (opts && opts.cls || '');
-    const dw = (opts && opts.w) || 330;
-    w.style.width = dw + 'px';
-    const maxX = Math.max(8, window.innerWidth - Math.min(dw, window.innerWidth - 16) - 8);
-    const maxY = Math.max(44, window.innerHeight - 300);
-    w.style.left = Math.round(8 + Math.random() * Math.min(maxX - 8, 160)) + 'px';
-    w.style.top = Math.round(46 + Math.random() * Math.min(maxY - 46, 120)) + 'px';
+  function focusWin(w) {
+    document.querySelectorAll('.win').forEach(x => x.classList.remove('focus'));
+    w.classList.add('focus');
     w.style.zIndex = ++z;
-    w.innerHTML = '<div class="bar"><div class="name">' + title + '</div><div class="btns">' +
-      '<button class="min" title="Свернуть">–</button><button class="close" title="Закрыть">×</button></div></div>' +
+  }
+
+  function makeWindow(appId, iconId, title, html, opts) {
+    const o = opts || {};
+    const w = document.createElement('div');
+    w.className = 'win ' + (o.cls || '');
+    const maxW = Math.min(o.w || 330, window.innerWidth - 16);
+    w.style.width = maxW + 'px';
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const left = Math.max(8, Math.min(vw - maxW - 8, (vw - maxW) / 2 + (opened % 5) * 26 - 52));
+    const top = Math.max(8, Math.min(vh - 200, 54 + (opened % 5) * 24));
+    opened++;
+    w.style.left = Math.round(left) + 'px';
+    w.style.top = Math.round(top) + 'px';
+    w.innerHTML =
+      '<div class="bar"><div class="name"><svg><use href="#' + iconId + '"/></svg>' + title + '</div>' +
+      '<div class="btns"><button class="min" title="Свернуть"><svg><use href="#i-min"/></svg></button>' +
+      '<button class="close" title="Закрыть"><svg><use href="#i-close"/></svg></button></div></div>' +
       '<div class="body">' + html + '</div>';
     desktop.appendChild(w);
-    w.addEventListener('pointerdown', () => { w.style.zIndex = ++z; }, true);
+    focusWin(w);
+    w.addEventListener('pointerdown', () => focusWin(w), true);
 
     const bar = w.querySelector('.bar');
     let drag = null;
@@ -196,22 +240,25 @@
 
     function closeWin() {
       w.classList.add('closing');
-      if (opts && opts.onClose) opts.onClose();
+      if (o.onClose) o.onClose();
       delete wins[appId];
       setTimeout(() => w.remove(), 180);
     }
     w.querySelector('.close').addEventListener('click', closeWin);
     w.querySelector('.min').addEventListener('click', () => {
       w.style.display = 'none';
-      if (opts && opts.onMin) opts.onMin();
+      if (o.onMin) o.onMin();
     });
     wins[appId] = { el: w, close: closeWin };
     return w;
   }
 
   function openTerm() {
-    if (wins.term) { wins.term.el.style.display = 'block'; wins.term.el.style.zIndex = ++z; return; }
-    const w = makeWindow('Терминал', 'term', '<div class="out" id="tout"></div><div class="inrow"><span id="prompt">~$</span><input id="tin" autocomplete="off" spellcheck="false"></div>', { cls: 'term', w: 430, h: 300 });
+    const existing = wins.term;
+    if (existing) { existing.el.style.display = 'block'; focusWin(existing.el); const i = existing.el.querySelector('#tin'); if (i) i.focus(); return; }
+    const w = makeWindow('term', 'i-term', 'Терминал',
+      '<div class="out" id="tout"></div><div class="inrow"><span id="prompt">~$</span><input id="tin" autocomplete="off" spellcheck="false"></div>',
+      { cls: 'term', w: 440 });
     const out = w.querySelector('.out');
     const input = w.querySelector('#tin');
     const print = (t, cls) => {
@@ -221,15 +268,15 @@
       out.appendChild(d);
       out.scrollTop = out.scrollHeight;
     };
-    print('miniOS shell, версия 0.1', 'dim');
+    print('miniOS shell 0.1', 'dim');
     print('введи "help", чтобы увидеть команды', 'dim');
     print('');
     const fs = {
-      'readme.txt': 'miniOS - демо-система в браузере.\nздесь можно двигать окна, писать заметки и играть в змейку.',
-      'todo.txt': '- доделать Cosmic Signals\n- обновить NetZapret до 1.13.0\n- не забыть про сон',
+      'readme.txt': 'miniOS - демо-система в браузере.\nокна можно двигать, заметки сохраняются, змейка работает.',
+      'todo.txt': '- доделать Cosmic Signals\n- обновить NetZapret до 1.13.0\n- лечь спать до полуночи',
     };
     const hist = [];
-    let hi = -1;
+    let hi = 0;
     const commands = {
       help: () => 'команды: help, ls, cat <файл>, echo <текст>, whoami, date, neofetch, ps, open <терминал|заметки|змейка|темы>, clear, sudo',
       ls: () => Object.keys(fs).join('   '),
@@ -254,14 +301,14 @@
       sudo: () => 'ты и так тут главный',
     };
     commands.neofetch = () => [
-      '      ▲▲▲        vlad@minios',
-      '     ▲   ▲       ------------',
-      '    ▲  ●  ▲      OS: miniOS 0.1',
-      '    ▲ ▲▲▲ ▲      Shell: js',
-      '   ▲       ▲     WM: window-manager',
-      '   ▲       ▲     CPU: Ryzen 7 5800X',
-      '    ▲     ▲      GPU: RX 6900 XT',
-      '     ▲▲▲▲▲       Uptime: ' + Math.floor(performance.now() / 1000) + 's',
+      '  ▄▄▄▄▄▄▄    vlad@minios',
+      ' █  ▄▄▄  █   ------------',
+      ' █▄▄█ █▄▄█   OS: miniOS 0.1',
+      ' ▀▀▀▀▀▀▀▀▀   Shell: js',
+      '             WM: window-manager',
+      '             CPU: Ryzen 7 5800X',
+      '             GPU: RX 6900 XT',
+      '             Uptime: ' + Math.floor(performance.now() / 1000) + 's',
     ].join('\n');
 
     input.addEventListener('keydown', (e) => {
@@ -287,31 +334,58 @@
       }
     });
     w.addEventListener('pointerdown', () => { setTimeout(() => input.focus(), 0); });
-    setTimeout(() => input.focus(), 80);
+    setTimeout(() => input.focus(), 120);
   }
 
   function openNotes() {
-    if (wins.notes) { wins.notes.el.style.display = 'block'; wins.notes.el.style.zIndex = ++z; return; }
-    const w = makeWindow('Заметки', 'notes', '<textarea placeholder="пиши сюда..."></textarea>', { cls: 'notes', w: 300, h: 250 });
+    const existing = wins.notes;
+    if (existing) { existing.el.style.display = 'block'; focusWin(existing.el); return; }
+    const w = makeWindow('notes', 'i-notes', 'Заметки',
+      '<textarea placeholder="пиши сюда..."></textarea><div class="state"><svg><use href="#i-check"/></svg><span>сохранено</span></div>',
+      { cls: 'notes', w: 310 });
     const ta = w.querySelector('textarea');
+    const st = w.querySelector('.state span');
     try { ta.value = localStorage.getItem('minios_notes') || ''; } catch (err) {}
-    ta.addEventListener('input', () => { try { localStorage.setItem('minios_notes', ta.value); } catch (err) {} });
+    let timer = null;
+    ta.addEventListener('input', () => {
+      st.textContent = 'сохраняю...';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        try { localStorage.setItem('minios_notes', ta.value); } catch (err) {}
+        st.textContent = 'сохранено';
+      }, 300);
+    });
+  }
+
+  function rr(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
   }
 
   function openSnake() {
-    if (wins.snake) { wins.snake.el.style.display = 'block'; wins.snake.el.style.zIndex = ++z; return; }
-    const padHtml = '<div class="pad"><i class="sp"></i><button data-d="up">▲</button><i class="sp"></i>' +
-      '<button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button></div>';
-    const w = makeWindow('Змейка', 'snake',
+    const existing = wins.snake;
+    if (existing) { existing.el.style.display = 'block'; focusWin(existing.el); return; }
+    const padHtml =
+      '<div class="pad"><i class="sp"></i><button data-d="up"><svg><use href="#i-up"/></svg></button><i class="sp"></i>' +
+      '<button data-d="left"><svg><use href="#i-left"/></svg></button>' +
+      '<button data-d="down"><svg><use href="#i-down"/></svg></button>' +
+      '<button data-d="right"><svg><use href="#i-right"/></svg></button></div>' +
+      '<span class="tip">стрелки, wasd или кнопки</span>';
+    const w = makeWindow('snake', 'i-snake', 'Змейка',
       '<div class="row"><span id="sScore">счёт: 0</span><span id="sBest">рекорд: 0</span></div>' +
-      '<canvas id="sc" width="264" height="264"></canvas>' + padHtml +
-      '<span style="font-size:11px;opacity:.5">стрелки, wasd или кнопки</span>',
+      '<canvas id="sc" width="528" height="528"></canvas>' + padHtml,
       { cls: 'snake', w: 300 });
     const cv = w.querySelector('#sc');
     const g = cv.getContext('2d');
+    g.scale(2, 2);
     const scoreEl = w.querySelector('#sScore');
     const bestEl = w.querySelector('#sBest');
-    const N = 13, S = 264 / N;
+    const SIZE = 264, N = 13, S = SIZE / N;
     const snake = { body: [{ x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }], dir: { x: 1, y: 0 }, next: { x: 1, y: 0 }, food: { x: 9, y: 6 }, score: 0, alive: true, acc: 0, timer: null, last: 0 };
     let stored = 0;
     try { stored = parseInt(localStorage.getItem('minios_snake') || '0', 10) || 0; } catch (err) {}
@@ -333,7 +407,7 @@
     function setDir(nx, ny) {
       if (nx === -snake.dir.x && ny === -snake.dir.y) return;
       snake.next = { x: nx, y: ny };
-      if (!snake.alive) { reset(); }
+      if (!snake.alive) reset();
     }
     function step() {
       if (!snake.alive) return;
@@ -354,42 +428,42 @@
       }
     }
     function draw() {
-      g.clearRect(0, 0, 264, 264);
+      g.clearRect(0, 0, SIZE, SIZE);
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-        g.fillStyle = (i + j) % 2 ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.035)';
+        g.fillStyle = (i + j) % 2 ? 'rgba(255,255,255,.018)' : 'rgba(255,255,255,.032)';
         g.fillRect(i * S, j * S, S, S);
       }
       const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7aa2f7';
-      g.fillStyle = acc;
       snake.body.forEach((s, i) => {
-        g.globalAlpha = i === 0 ? 1 : Math.max(0.35, 0.9 - i * 0.05);
-        g.beginPath();
-        g.roundRect(s.x * S + 1.5, s.y * S + 1.5, S - 3, S - 3, 5);
+        g.globalAlpha = i === 0 ? 1 : Math.max(0.3, 0.85 - i * 0.055);
+        g.fillStyle = acc;
+        rr(g, s.x * S + 1.5, s.y * S + 1.5, S - 3, S - 3, 5);
         g.fill();
       });
       g.globalAlpha = 1;
       g.fillStyle = '#f2a65a';
       g.beginPath();
-      g.arc(snake.food.x * S + S / 2, snake.food.y * S + S / 2, S * 0.32, 0, Math.PI * 2);
+      g.arc(snake.food.x * S + S / 2, snake.food.y * S + S / 2, S * 0.3, 0, Math.PI * 2);
       g.fill();
       if (!snake.alive) {
-        g.fillStyle = 'rgba(8,11,16,.72)';
-        g.fillRect(0, 0, 264, 264);
+        g.fillStyle = 'rgba(8,11,16,.74)';
+        g.fillRect(0, 0, SIZE, SIZE);
         g.fillStyle = '#e6edf3';
         g.textAlign = 'center';
-        g.font = '600 18px system-ui, sans-serif';
-        g.fillText('конец', 132, 120);
+        g.font = '600 17px system-ui, sans-serif';
+        g.fillText('конец', SIZE / 2, SIZE / 2 - 8);
         g.font = '12px system-ui, sans-serif';
-        g.fillStyle = 'rgba(230,237,243,.7)';
-        g.fillText('счёт: ' + snake.score + '. нажми стрелку или кнопку', 132, 146);
+        g.fillStyle = 'rgba(230,237,243,.72)';
+        g.fillText('счёт: ' + snake.score + '. нажми стрелку', SIZE / 2, SIZE / 2 + 14);
       }
     }
     function loop(t) {
       if (!snake.last) snake.last = t;
-      snake.acc += t - snake.last;
+      snake.acc += Math.min(60, t - snake.last);
       snake.last = t;
       const speed = Math.max(85, 160 - snake.score * 6);
-      while (snake.acc >= speed) { snake.acc -= speed; step(); }
+      let guard = 0;
+      while (snake.acc >= speed && guard++ < 3) { snake.acc -= speed; step(); }
       draw();
       snake.timer = requestAnimationFrame(loop);
     }
@@ -423,13 +497,15 @@
     try { localStorage.setItem('minios_theme', String(i)); } catch (err) {}
   }
   function openThemes() {
-    if (wins.themes) { wins.themes.el.style.display = 'block'; wins.themes.el.style.zIndex = ++z; return; }
+    const existing = wins.themes;
+    if (existing) { existing.el.style.display = 'block'; focusWin(existing.el); return; }
     let cur = 0;
     try { cur = parseInt(localStorage.getItem('minios_theme') || '0', 10) || 0; } catch (err) {}
     const btns = themes.map((t, i) =>
-      '<button data-i="' + i + '" class="' + (i === cur ? 'on' : '') + '"><span class="sw" style="background:' + t.sw + '"></span>' + t.name + '</button>'
+      '<button data-i="' + i + '" class="' + (i === cur ? 'on' : '') + '"><span class="sw" style="background:' + t.sw + '"></span>' +
+      '<span class="txt">' + t.name + '</span><span class="check"><svg><use href="#i-check"/></svg></span></button>'
     ).join('');
-    const w = makeWindow('Темы', 'themes', '<p>выбери настроение рабочего стола</p>' + btns, { cls: 'themes', w: 290 });
+    const w = makeWindow('themes', 'i-themes', 'Темы', '<p>выбери настроение рабочего стола</p>' + btns, { cls: 'themes', w: 292 });
     w.querySelectorAll('button').forEach(b => {
       b.addEventListener('click', () => {
         w.querySelectorAll('button').forEach(x => x.classList.remove('on'));
@@ -455,10 +531,10 @@
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     const k = e.key.toLowerCase();
     let d = null;
-    if (k === 'arrowup' || k === 'w') d = 'up';
-    if (k === 'arrowdown' || k === 's') d = 'down';
-    if (k === 'arrowleft' || k === 'a') d = 'left';
-    if (k === 'arrowright' || k === 'd') d = 'right';
+    if (k === 'arrowup' || k === 'w' || k === 'ц') d = 'up';
+    if (k === 'arrowdown' || k === 's' || k === 'ы') d = 'down';
+    if (k === 'arrowleft' || k === 'a' || k === 'ф') d = 'left';
+    if (k === 'arrowright' || k === 'd' || k === 'в') d = 'right';
     if (!d) return;
     e.preventDefault();
     const btn = sn.el.querySelector('.pad button[data-d="' + d + '"]');
@@ -468,7 +544,7 @@
   let savedTheme = 0;
   try { savedTheme = parseInt(localStorage.getItem('minios_theme') || '0', 10) || 0; } catch (err) {}
   applyTheme(themes[savedTheme] ? savedTheme : 0);
-  setTimeout(() => openTerm(), 250);
+  setTimeout(() => openTerm(), 220);
 })();
 </script>
 </body>
