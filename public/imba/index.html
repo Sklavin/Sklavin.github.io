@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>СИГНАЛ</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b0e; }
+  body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #cfe3e0; user-select: none; touch-action: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px 20px; }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .big { font-size: 34px; font-weight: 600; letter-spacing: 1px; line-height: 1; color: #eaf6f3; }
+  .small { font-size: 11px; letter-spacing: 2px; opacity: .55; margin-top: 6px; text-transform: uppercase; }
+  .right { text-align: right; }
+  .bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 8px; width: 120px; margin-left: auto; }
+  .bar > i { display: block; height: 100%; width: 100%; background: #6fe0c8; border-radius: 3px; transform-origin: left; }
+  .hint { text-align: center; font-size: 12px; letter-spacing: 1px; opacity: .45; padding-bottom: 4px; transition: opacity .3s; }
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(5,9,11,.72); backdrop-filter: blur(6px); transition: opacity .25s ease, transform .25s ease; }
+  .overlay.hide { opacity: 0; transform: scale(.98); pointer-events: none; }
+  .title { font-size: clamp(34px, 9vw, 64px); letter-spacing: 14px; font-weight: 600; color: #eaf6f3; padding-left: 14px; }
+  .sub { font-size: 13px; opacity: .6; text-align: center; line-height: 1.7; max-width: 320px; }
+  .btn { pointer-events: auto; cursor: pointer; border: 0; border-radius: 999px; padding: 13px 34px; font: inherit; font-size: 14px; letter-spacing: 2px; background: #6fe0c8; color: #06231d; font-weight: 600; transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; box-shadow: 0 0 0 rgba(111,224,200,0); }
+  .btn:hover { transform: scale(1.06); box-shadow: 0 8px 30px rgba(111,224,200,.25); }
+  .btn:active { transform: scale(.95); }
+  .score { font-size: 15px; letter-spacing: 2px; color: #eaf6f3; }
+  .best { font-size: 12px; opacity: .5; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div class="row">
+    <div>
+      <div class="big" id="score">0</div>
+      <div class="small">поймано сигналов</div>
+    </div>
+    <div class="right">
+      <div class="big" id="time">30</div>
+      <div class="small">секунд</div>
+      <div class="bar"><i id="timebar"></i></div>
+    </div>
+  </div>
+  <div class="hint" id="hint">веди мышью по частоте · держи, чтобы захватить</div>
+</div>
+<div class="overlay" id="menu">
+  <div class="title">СИГНАЛ</div>
+  <div class="sub">в эфире спрятана частота. наведи на неё луч и держи, пока не захватишь. с каждым сигналом он уходит быстрее.</div>
+  <button class="btn" id="start">НАЧАТЬ</button>
+  <div class="best" id="best"></div>
+</div>
+<div class="overlay hide" id="end">
+  <div class="small" style="margin:0">смена окончена</div>
+  <div class="title" id="final" style="letter-spacing:4px">0</div>
+  <div class="best" id="endbest"></div>
+  <button class="btn" id="again">ЕЩЁ РАЗ</button>
+</div>
+<script>
+(() => {
+  const c = document.getElementById('c');
+  const ctx = c.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const timeEl = document.getElementById('time');
+  const timebar = document.getElementById('timebar');
+  const menu = document.getElementById('menu');
+  const end = document.getElementById('end');
+  const finalEl = document.getElementById('final');
+  const endbest = document.getElementById('endbest');
+  const bestEl = document.getElementById('best');
+  const hint = document.getElementById('hint');
+
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const ROUND = 30;
+  const state = {
+    running: false, score: 0, time: ROUND,
+    t: 0.5, dir: 1, speed: 0.05, tune: 0.5,
+    hold: false, lock: 0, caught: 0, flash: 0, shake: 0,
+    holding: false, particles: [],
+  };
+
+  const audio = { ctx: null };
+  function beep(freq, dur, gain, type) {
+    try {
+      if (!audio.ctx) audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const a = audio.ctx;
+      if (a.state === 'suspended') a.resume();
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, a.currentTime);
+      g.gain.linearRampToValueAtTime(gain || 0.05, a.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + (dur || 0.12));
+      o.connect(g).connect(a.destination);
+      o.start(); o.stop(a.currentTime + (dur || 0.12) + 0.02);
+    } catch (e) {}
+  }
+
+  function best() {
+    try { return parseInt(localStorage.getItem('signal_best') || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function setBest(v) { try { localStorage.setItem('signal_best', String(v)); } catch (e) {} }
+  function showBest() {
+    const b = best();
+    bestEl.textContent = b > 0 ? 'рекорд: ' + b : '';
+    endbest.textContent = b > 0 ? 'рекорд: ' + b : '';
+  }
+  showBest();
+
+  function newTarget() {
+    let nt = state.t;
+    for (let i = 0; i < 20; i++) {
+      nt = 0.12 + Math.random() * 0.76;
+      if (Math.abs(nt - state.t) > 0.22) break;
+    }
+    state.t = nt;
+    state.dir = Math.random() < 0.5 ? -1 : 1;
+    state.speed = 0.028 + state.caught * 0.018 + Math.random() * 0.02;
+    state.lock = 0;
+    state.flash = 1;
+  }
+
+  function start() {
+    state.running = true;
+    state.score = 0; state.time = ROUND; state.caught = 0;
+    state.t = 0.5; state.tune = 0.5; state.hold = false; state.lock = 0;
+    state.flash = 1; state.shake = 0; state.particles.length = 0;
+    newTarget(); newTarget();
+    scoreEl.textContent = '0';
+    hint.style.opacity = '0';
+    menu.classList.add('hide');
+    end.classList.add('hide');
+    beep(220, 0.18, 0.05, 'triangle');
+    setTimeout(() => beep(440, 0.22, 0.05, 'triangle'), 110);
+  }
+
+  function finish() {
+    state.running = false;
+    state.hold = false;
+    finalEl.textContent = String(state.score);
+    const b = best();
+    if (state.score > b) { setBest(state.score); beep(660, 0.3, 0.06, 'triangle'); }
+    showBest();
+    end.classList.remove('hide');
+  }
+
+  function pointerX(e) {
+    const t = e.touches ? e.touches[0] : e;
+    return t.clientX;
+  }
+  function pad() { return Math.max(28, W * 0.06); }
+  function xToF(x) { const p = pad(); return Math.min(1, Math.max(0, (x - p) / (W - p * 2))); }
+  function fToX(f) { const p = pad(); return p + f * (W - p * 2); }
+
+  function aim(e) {
+    if (!state.running) return;
+    state.tune = xToF(pointerX(e));
+  }
+  window.addEventListener('pointermove', aim, { passive: true });
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    if (!state.running) return;
+    aim(e); state.hold = true;
+  });
+  window.addEventListener('pointerup', () => { state.hold = false; });
+  window.addEventListener('pointercancel', () => { state.hold = false; });
+  window.addEventListener('keydown', (e) => {
+    if (!state.running) return;
+    if (e.code === 'Space') { state.hold = true; e.preventDefault(); }
+    const step = e.shiftKey ? 0.06 : 0.018;
+    if (e.code === 'ArrowLeft') { state.tune = Math.max(0, state.tune - step); e.preventDefault(); }
+    if (e.code === 'ArrowRight') { state.tune = Math.min(1, state.tune + step); e.preventDefault(); }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') state.hold = false;
+  });
+
+  document.getElementById('start').addEventListener('click', start);
+  document.getElementById('again').addEventListener('click', start);
+
+  function noise(x, seed) {
+    const s = Math.sin(x * 12.9898 + seed * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  function burst(fx, fy, color) {
+    for (let i = 0; i < 26; i++) {
+      const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 260;
+      state.particles.push({ x: fx, y: fy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 1, color });
+    }
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    if (state.running) {
+      state.time -= dt;
+      if (state.time <= 0) { state.time = 0; finish(); }
+      timeEl.textContent = String(Math.ceil(state.time));
+      timebar.style.transform = 'scaleX(' + Math.max(0, state.time / ROUND) + ')';
+
+      state.t += state.dir * state.speed * dt;
+      if (state.t > 0.9) { state.t = 0.9; state.dir = -1; }
+      if (state.t < 0.1) { state.t = 0.1; state.dir = 1; }
+
+      const dist = Math.abs(state.tune - state.t);
+      const near = Math.exp(-Math.pow(dist / 0.045, 2));
+      if (state.hold) {
+        if (dist < 0.07) {
+          state.lock += dt * (0.55 + near * 1.5);
+          if (!state.holding) { state.holding = true; beep(300 + near * 300, 0.06, 0.03, 'sine'); }
+        } else {
+          state.lock = Math.max(0, state.lock - dt * 0.9);
+        }
+        if (state.lock >= 1) {
+          state.caught++;
+          state.score += 10 + Math.round((state.caught - 1) * 5);
+          scoreEl.textContent = String(state.score);
+          state.time = Math.min(ROUND, state.time + 1.5);
+          burst(fToX(state.t), H * 0.52, '#6fe0c8');
+          state.shake = 10;
+          beep(520, 0.1, 0.07, 'triangle');
+          setTimeout(() => beep(780, 0.14, 0.06, 'triangle'), 80);
+          newTarget();
+        }
+      } else {
+        state.lock = Math.max(0, state.lock - dt * 1.4);
+        state.holding = false;
+      }
+      if (state.hold && Math.random() < 0.2) beep(90 + Math.random() * 40, 0.03, 0.008, 'square');
+    }
+
+    state.flash = Math.max(0, state.flash - dt * 2.2);
+    state.shake = Math.max(0, state.shake - dt * 40);
+
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.life -= dt * 1.4;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt;
+      if (p.life <= 0) state.particles.splice(i, 1);
+    }
+
+    draw(now / 1000);
+    requestAnimationFrame(frame);
+  }
+
+  function draw(time) {
+    const sh = state.shake;
+    const ox = sh ? (Math.random() - 0.5) * sh : 0;
+    const oy = sh ? (Math.random() - 0.5) * sh : 0;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#070c0f');
+    bgGrad.addColorStop(0.55, '#0b1418');
+    bgGrad.addColorStop(1, '#060a0c');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(ox, oy);
+
+    const p = pad();
+    const bandTop = H * 0.36, bandBottom = H * 0.7;
+    const mid = (bandTop + bandBottom) / 2;
+
+    ctx.strokeStyle = 'rgba(160,220,210,.07)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 10; i++) {
+      const x = fToX(i / 10);
+      ctx.beginPath(); ctx.moveTo(x, bandTop - 18); ctx.lineTo(x, H * 0.82); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(160,220,210,.05)';
+    for (let j = 0; j < 5; j++) {
+      const y = bandTop + (bandBottom - bandTop) * j / 4;
+      ctx.beginPath(); ctx.moveTo(p, y); ctx.lineTo(W - p, y); ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(180,220,215,.35)';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    for (let k = 0; k < 5; k++) {
+      const f = k / 4;
+      ctx.fillText((1420.2 + f * 0.4).toFixed(2), fToX(f), H * 0.835);
+    }
+
+    const wfTop = bandTop - 14, wfH = 92;
+    const bins = 160;
+    const tune = state.tune, target = state.t;
+    for (let x = 0; x < bins; x++) {
+      const f = x / (bins - 1);
+      const n = noise(x * 0.7, Math.floor(time * 9) + 1);
+      const n2 = noise(x * 2.3, Math.floor(time * 9) + 7);
+      let v = 0.05 + 0.12 * n + 0.06 * n2;
+      const ampSig = state.running ? Math.exp(-Math.pow((f - target) / 0.035, 2)) : 0.6 * Math.exp(-Math.pow((f - target) / 0.035, 2));
+      v += ampSig * (0.45 + 0.4 * state.flash);
+      const bw = (W - p * 2) / bins;
+      const h = wfH * Math.min(1, v);
+      const a = 0.25 + Math.min(0.6, v * 1.4);
+      const green = Math.round(120 + v * 120);
+      ctx.fillStyle = 'rgba(60,' + green + ',120,' + a.toFixed(3) + ')';
+      ctx.fillRect(p + x * bw, wfTop + (wfH - h), bw + 0.5, h);
+    }
+    for (let row = 0; row < 6; row++) {
+      const yy = wfTop + row * 14 + ((time * 22) % 14);
+      ctx.fillStyle = 'rgba(111,224,200,.045)';
+      ctx.fillRect(p, yy, W - p * 2, 1);
+    }
+
+    ctx.beginPath();
+    for (let px = 0; px <= W - p * 2; px += 3) {
+      const f = px / (W - p * 2);
+      const n = noise(f * 40, Math.floor(time * 14)) * 0.5 + noise(f * 90, Math.floor(time * 14) + 3) * 0.5;
+      const sig = state.running ? Math.exp(-Math.pow((f - target) / 0.03, 2)) : 0.7 * Math.exp(-Math.pow((f - target) / 0.03, 2));
+      const y = bandBottom - (0.06 + n * 0.08 + sig * 0.52) * (bandBottom - bandTop);
+      if (px === 0) ctx.moveTo(p + px, y); else ctx.lineTo(p + px, y);
+    }
+    ctx.lineTo(W - p, bandBottom);
+    ctx.lineTo(p, bandBottom);
+    ctx.closePath();
+    const specGrad = ctx.createLinearGradient(0, bandTop, 0, bandBottom);
+    specGrad.addColorStop(0, 'rgba(111,224,200,.25)');
+    specGrad.addColorStop(1, 'rgba(111,224,200,.02)');
+    ctx.fillStyle = specGrad; ctx.fill();
+    ctx.strokeStyle = 'rgba(140,235,215,.7)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    const tx = fToX(tune);
+    const tuning = state.hold ? 0.9 : 0.45;
+    const beam = ctx.createLinearGradient(0, bandTop - 30, 0, H * 0.82);
+    beam.addColorStop(0, 'rgba(255,205,120,0)');
+    beam.addColorStop(0.35, 'rgba(255,205,120,' + (0.22 * tuning) + ')');
+    beam.addColorStop(1, 'rgba(255,205,120,0)');
+    ctx.fillStyle = beam;
+    ctx.fillRect(tx - 14, bandTop - 30, 28, H * 0.82 - bandTop + 30);
+    ctx.strokeStyle = 'rgba(255,210,130,' + (0.55 + 0.35 * tuning) + ')';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(tx, bandTop - 30); ctx.lineTo(tx, H * 0.82); ctx.stroke();
+
+    ctx.fillStyle = '#ffd27a';
+    ctx.beginPath();
+    ctx.moveTo(tx, bandTop - 38);
+    ctx.lineTo(tx - 6, bandTop - 48);
+    ctx.lineTo(tx + 6, bandTop - 48);
+    ctx.closePath(); ctx.fill();
+
+    if (state.lock > 0.001) {
+      const r = 22 + 10 * Math.sin(state.lock * Math.PI);
+      ctx.strokeStyle = 'rgba(111,224,200,' + (0.35 + state.lock * 0.6) + ')';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(tx, mid, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, state.lock)); ctx.stroke();
+    }
+
+    if (state.flash > 0.01) {
+      const fx = fToX(target);
+      const fg = ctx.createRadialGradient(fx, mid, 0, fx, mid, 140 + 120 * (1 - state.flash));
+      fg.addColorStop(0, 'rgba(140,255,225,' + (0.55 * state.flash) + ')');
+      fg.addColorStop(1, 'rgba(140,255,225,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(fx - 300, mid - 300, 600, 600);
+    }
+
+    for (const pt of state.particles) {
+      ctx.globalAlpha = Math.max(0, pt.life);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
