@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>miniOS</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --accent: #78b9a8;
+    --accent-soft: rgba(120,185,168,.15);
+    --bg1: #0a0d12; --bg2: #16202b; --bg3: #261c2e;
+    --ink: #e8e4da; --ink-dim: #9aa3ad; --ink-faint: #5f6a76;
+    --panel: #121820; --line: rgba(255,255,255,.085);
+    --font-ui: "Bahnschrift", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-mono: "Cascadia Mono", Consolas, "SF Mono", monospace;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: var(--font-ui);
+    color: var(--ink); user-select: none; touch-action: none;
+    background:
+      radial-gradient(1100px 760px at 12% 8%, var(--bg2), transparent 62%),
+      radial-gradient(900px 640px at 88% 92%, var(--bg3), transparent 60%),
+      var(--bg1);
+    transition: background .6s ease;
+  }
+  svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 36px; z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; background: rgba(8,11,16,.6); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line); font-size: 12.5px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand .mark { width: 15px; height: 15px; color: var(--accent); }
+  .brand .mark svg { width: 15px; height: 15px; stroke-width: 2; }
+  .brand b { font-family: var(--font-serif); font-weight: normal; font-size: 15px; letter-spacing: .3px; }
+  .brand b i { font-style: italic; color: var(--accent); }
+  .clockbox { display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+  .clockbox .t { font-size: 13px; letter-spacing: .5px; }
+  .clockbox .d { font-size: 11.5px; color: var(--ink-dim); }
+
+  .desktop { position: fixed; inset: 36px 0 0 0; z-index: 1; }
+  .icons { position: absolute; top: 16px; left: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .icon {
+    width: 88px; padding: 10px 4px 8px; border-radius: 12px; text-align: center; cursor: pointer;
+    font-size: 11.5px; line-height: 1.25; color: #cdd5dd;
+    transition: background .16s, transform .22s cubic-bezier(.34,1.56,.64,1);
+  }
+  .icon svg { width: 28px; height: 28px; margin: 0 auto 6px; opacity: .85; }
+  .icon:hover { background: rgba(255,255,255,.065); transform: scale(1.04); }
+  .icon:active { transform: scale(.95); }
+
+  .dock {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 900;
+    display: flex; gap: 4px; padding: 6px; border-radius: 18px;
+    background: rgba(10,14,20,.72); backdrop-filter: blur(18px);
+    border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(0,0,0,.5);
+  }
+  .dock button {
+    position: relative; width: 48px; height: 46px; border-radius: 12px; border: 0; cursor: pointer;
+    background: transparent; color: #c8d1da; display: grid; place-items: center;
+    transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .16s, color .16s;
+  }
+  .dock button svg { width: 21px; height: 21px; }
+  .dock button:hover { background: rgba(255,255,255,.08); transform: translateY(-3px); color: var(--ink); }
+  .dock button:active { transform: scale(.92); }
+  .dock button .dot {
+    position: absolute; bottom: 4px; left: 50%; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent); transform: translateX(-50%) scale(0); transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .dock button.open { color: var(--ink); }
+  .dock button.open .dot { transform: translateX(-50%) scale(1); }
+
+  .win {
+    position: absolute; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 13px; background: rgba(18,24,32,.94); backdrop-filter: blur(20px);
+    border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.48), 0 2px 6px rgba(0,0,0,.3);
+    animation: pop .26s cubic-bezier(.34,1.56,.64,1);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .win.focus { border-color: rgba(255,255,255,.16); box-shadow: 0 26px 64px rgba(0,0,0,.58), 0 0 0 1px rgba(255,255,255,.03); }
+  .win.max { border-radius: 0; }
+  @keyframes pop { from { opacity: 0; transform: scale(.86) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .win.closing { transition: opacity .16s ease, transform .16s ease; opacity: 0; transform: scale(.92) translateY(10px); }
+  .bar {
+    height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 7px 0 14px; background: rgba(255,255,255,.028);
+    border-bottom: 1px solid var(--line); cursor: grab; touch-action: none;
+  }
+  .bar:active { cursor: grabbing; }
+  .bar .name { font-family: var(--font-serif); font-size: 14px; color: #e4e0d6; display: flex; align-items: center; gap: 9px; white-space: nowrap; overflow: hidden; }
+  .bar .name svg { width: 15px; height: 15px; opacity: .55; flex: none; }
+  .bar .btns { display: flex; gap: 3px; flex: none; }
+  .bar .btns button {
+    width: 28px; height: 28px; border-radius: 8px; border: 0; cursor: pointer; padding: 0;
+    background: transparent; color: #9fa9b4; display: grid; place-items: center;
+    transition: background .14s, color .14s, transform .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  .bar .btns button svg { width: 13px; height: 13px; }
+  .bar .btns button:hover { background: rgba(255,255,255,.1); color: #fff; transform: scale(1.07); }
+  .bar .btns button:active { transform: scale(.9); }
+  .bar .btns button.close:hover { background: #c8524f; color: #fff; }
+  .body { position: relative; flex: 1; min-height: 0; padding: 14px; overflow: hidden; }
+
+  .handle { position: absolute; z-index: 5; touch-action: none; }
+  .handle.e { top: 40px; right: 0; width: 8px; bottom: 14px; cursor: ew-resize; }
+  .handle.s { left: 14px; right: 14px; bottom: 0; height: 8px; cursor: ns-resize; }
+  .handle.se { right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; }
+  .handle.se::after {
+    content: ""; position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px;
+    border-right: 1.5px solid rgba(255,255,255,.25); border-bottom: 1.5px solid rgba(255,255,255,.25);
+    border-radius: 0 0 3px 0;
+  }
+  .win.max .handle { display: none; }
+
+  .app-term { width: 560px; height: 350px; }
+  .app-term .body { padding: 0; display: flex; flex-direction: column; }
+  .out { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 15px; font: 13px/1.62 var(--font-mono); color: #b9c8c2; white-space: pre-wrap; word-break: break-word; cursor: text; user-select: text; }
+  .out .cmd { color: var(--ink); }
+  .out .dim { color: var(--ink-faint); }
+  .out .ok { color: var(--accent); }
+  .inrow { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 15px; border-top: 1px solid var(--line); font: 13px var(--font-mono); }
+  .inrow span { color: var(--accent); }
+  .inrow input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--ink); font: inherit; }
+
+  .app-notes { width: 360px; height: 300px; }
+  .app-notes .body { display: flex; flex-direction: column; gap: 9px; }
+  .app-notes textarea {
+    flex: 1; min-height: 0; resize: none; background: rgba(0,0,0,.22);
+    border: 1px solid var(--line); border-radius: 9px; color: var(--ink);
+    padding: 11px 12px; font: 13.5px/1.55 var(--font-ui); outline: 0; user-select: text;
+    transition: border-color .2s;
+  }
+  .app-notes textarea:focus { border-color: var(--accent); }
+  .app-notes .state { flex: none; display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); }
+  .app-notes .state span { display: flex; align-items: center; gap: 5px; }
+  .app-notes .state svg { width: 11px; height: 11px; }
+
+  .app-files { width: 500px; height: 320px; }
+  .app-files .body { display: flex; gap: 10px; }
+  .flist { width: 168px; flex: none; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
+  .fitem {
+    display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; cursor: pointer;
+    font-size: 12.5px; color: #c6cfd8; transition: background .14s, transform .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  .fitem svg { width: 15px; height: 15px; opacity: .6; flex: none; }
+  .fitem:hover { background: rgba(255,255,255,.06); transform: translateX(2px); }
+  .fitem.on { background: var(--accent-soft); color: var(--ink); }
+  .fview {
+    flex: 1; min-width: 0; overflow: auto; background: rgba(0,0,0,.2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 12px 13px; font: 12.5px/1.6 var(--font-mono); color: #bfcac4;
+    white-space: pre-wrap; word-break: break-word; user-select: text; cursor: text;
+  }
+
+  .app-calc { width: 300px; height: 390px; }
+  .app-calc .body { display: flex; flex-direction: column; gap: 9px; }
+  .calc-screen {
+    flex: none; background: rgba(0,0,0,.24); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 13px; text-align: right; overflow: hidden;
+  }
+  .calc-screen .expr { font: 11.5px var(--font-mono); color: var(--ink-faint); min-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calc-screen .res { font: 26px var(--font-mono); color: var(--ink); letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calc-keys { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .calc-keys button {
+    border: 0; border-radius: 9px; background: rgba(255,255,255,.055); color: var(--ink);
+    font: 15px var(--font-mono); cursor: pointer; transition: background .13s, transform .16s cubic-bezier(.34,1.56,.64,1);
+  }
+  .calc-keys button:hover { background: rgba(255,255,255,.11); }
+  .calc-keys button:active { transform: scale(.94); }
+  .calc-keys button.op { color: var(--accent); }
+  .calc-keys button.eq { background: var(--accent); color: #0b1a16; font-weight: 600; }
+  .calc-keys button.eq:hover { filter: brightness(1.08); }
+
+  .app-snake { width: 340px; height: 430px; }
+  .app-snake .body { display: flex; flex-direction: column; align-items: center; gap: 9px; overflow: auto; }
+  .snake-top { flex: none; width: 100%; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-dim); padding: 0 3px; }
+  .snake-top b { color: var(--ink); font-weight: 500; }
+  .app-snake canvas { flex: none; border-radius: 10px; background: rgba(0,0,0,.3); border: 1px solid var(--line); width: 264px; height: 264px; touch-action: none; display: block; }
+  .snake-pad { flex: none; display: grid; grid-template-columns: repeat(3, 44px); gap: 5px; }
+  .snake-pad button { height: 36px; border: 0; border-radius: 9px; background: rgba(255,255,255,.06); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .14s, transform .16s cubic-bezier(.34,1.56,.64,1); }
+  .snake-pad button svg { width: 14px; height: 14px; }
+  .snake-pad button:hover { background: rgba(255,255,255,.12); }
+  .snake-pad button:active { background: rgba(255,255,255,.18); transform: scale(.92); }
+  .snake-pad .sp { visibility: hidden; }
+  .snake-tip { flex: none; font-size: 11px; color: var(--ink-faint); }
+
+  .app-themes { width: 320px; height: 320px; }
+  .app-themes .body { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+  .app-themes p { flex: none; margin: 0 0 4px; font-size: 12px; color: var(--ink-faint); }
+  .app-themes button {
+    flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--ink);
+    font: 13px var(--font-ui); cursor: pointer; text-align: left;
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .16s, border-color .2s;
+  }
+  .app-themes button:hover { background: rgba(255,255,255,.07); transform: translateX(3px); }
+  .app-themes button.on { border-color: var(--accent); }
+  .app-themes .txt { flex: 1; }
+  .app-themes .check { width: 15px; height: 15px; color: var(--accent); opacity: 0; transition: opacity .2s; }
+  .app-themes button.on .check { opacity: 1; }
+  .sw { width: 22px; height: 22px; border-radius: 6px; flex: none; border: 1px solid rgba(255,255,255,.16); }
+
+  @media (max-width: 640px) {
+    .icons { display: none; }
+    .win:not(.max) { max-width: calc(100vw - 12px); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-snake" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" style="fill:currentColor;stroke:none"/><circle cx="17.5" cy="14" r="1" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="i-themes" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1 2.2-2 0-1.7.6-2.4 2-2.4H18a3.5 3.5 0 0 0 3.5-3.5C21.5 7.4 17.2 3 12 3z"/><circle cx="7.8" cy="11.2" r="1.1" style="fill:currentColor;stroke:none"/><circle cx="11.5" cy="7.6" r="1.1" style="fill:currentColor;stroke:none"/><circle cx="15.8" cy="9.6" r="1.1" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2.8l8.2 9.2-8.2 9.2L3.8 12z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="brand"><span class="mark"><svg><use href="#i-diamond"/></svg></span><b>mini<i>OS</i></b></div>
+  <div class="clockbox"><span class="d" id="date"></span><span class="t" id="clock">--:--</span></div>
+</div>
+<div class="desktop" id="desktop">
+  <div class="icons">
+    <div class="icon" data-app="term"><svg><use href="#i-term"/></svg>Терминал</div>
+    <div class="icon" data-app="files"><svg><use href="#i-files"/></svg>Файлы</div>
+    <div class="icon" data-app="notes"><svg><use href="#i-notes"/></svg>Заметки</div>
+    <div class="icon" data-app="calc"><svg><use href="#i-calc"/></svg>Калькулятор</div>
+    <div class="icon" data-app="snake"><svg><use href="#i-snake"/></svg>Змейка</div>
+  </div>
+</div>
+<div class="dock">
+  <button data-app="term" title="Терминал"><svg><use href="#i-term"/></svg><i class="dot"></i></button>
+  <button data-app="files" title="Файлы"><svg><use href="#i-files"/></svg><i class="dot"></i></button>
+  <button data-app="notes" title="Заметки"><svg><use href="#i-notes"/></svg><i class="dot"></i></button>
+  <button data-app="calc" title="Калькулятор"><svg><use href="#i-calc"/></svg><i class="dot"></i></button>
+  <button data-app="snake" title="Змейка"><svg><use href="#i-snake"/></svg><i class="dot"></i></button>
+  <button data-app="themes" title="Темы"><svg><use href="#i-themes"/></svg><i class="dot"></i></button>
+</div>
+<script>
+(() => {
+  const desktop = document.getElementById('desktop');
+  const clock = document.getElementById('clock');
+  const dateEl = document.getElementById('date');
+  const wins = {};
+  let z = 10, opened = 0;
+
+  function tick() {
+    const d = new Date();
+    clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    dateEl.textContent = d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+  }
+  tick(); setInterval(tick, 15000);
+
+  const themes = [
+    { name: 'Шалфей', accent: '#78b9a8', bg1: '#0a0d12', bg2: '#16202b', bg3: '#261c2e', sw: 'linear-gradient(135deg,#16202b,#78b9a8)' },
+    { name: 'Тёплый янтарь', accent: '#d9a05b', bg1: '#100d0c', bg2: '#2e2118', bg3: '#1c1f2b', sw: 'linear-gradient(135deg,#2e2118,#d9a05b)' },
+    { name: 'Сливовый вечер', accent: '#b28fd6', bg1: '#0d0b12', bg2: '#241b33', bg3: '#1a2230', sw: 'linear-gradient(135deg,#241b33,#b28fd6)' },
+    { name: 'Холодный лёд', accent: '#8ab4e8', bg1: '#090d13', bg2: '#16212f', bg3: '#101a24', sw: 'linear-gradient(135deg,#16212f,#8ab4e8)' },
+  ];
+  let themeIdx = 0;
+  try { themeIdx = parseInt(localStorage.getItem('minios_theme') || '0', 10) || 0; } catch (e) {}
+  if (!themes[themeIdx]) themeIdx = 0;
+  function hexA(hex, a) {
+    const h = hex.replace('#', '');
+    const n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function applyTheme(i) {
+    const t = themes[i];
+    const r = document.documentElement.style;
+    r.setProperty('--accent', t.accent);
+    r.setProperty('--accent-soft', hexA(t.accent, .15));
+    r.setProperty('--bg1', t.bg1);
+    r.setProperty('--bg2', t.bg2);
+    r.setProperty('--bg3', t.bg3);
+    themeIdx = i;
+    try { localStorage.setItem('minios_theme', String(i)); } catch (e) {}
+  }
+  applyTheme(themeIdx);
+
+  function focusWin(w) {
+    document.querySelectorAll('.win').forEach(x => x.classList.remove('focus'));
+    w.classList.add('focus');
+    w.style.zIndex = ++z;
+  }
+
+  function makeWindow(appId, iconId, title, cls, html, opts) {
+    const o = opts || {};
+    const win = document.createElement('div');
+    win.className = 'win ' + cls;
+    const minW = o.minW || 260, minH = o.minH || 180;
+    const w0 = Math.min(o.w || 360, window.innerWidth - 16);
+    const h0 = Math.min(o.h || 280, window.innerHeight - 120);
+    win.style.width = w0 + 'px';
+    win.style.height = h0 + 'px';
+    const vw = window.innerWidth, vh = window.innerHeight;
+    win.style.left = Math.max(8, Math.min(vw - w0 - 8, (vw - w0) / 2 + (opened % 5) * 32 - 64)) + 'px';
+    win.style.top = Math.max(8, Math.min(vh - h0 - 60, 52 + (opened % 5) * 26)) + 'px';
+    opened++;
+    win.innerHTML =
+      '<div class="bar"><div class="name"><svg><use href="#" + iconId + ""/></svg>' + title + '</div>' +
+      '<div class="btns"><button class="bmin" title="Свернуть"><svg><use href="#i-min"/></svg></button>' +
+      '<button class="bmax" title="Развернуть"><svg><use href="#i-max"/></svg></button>' +
+      '<button class="close" title="Закрыть"><svg><use href="#i-close"/></svg></button></div></div>' +
+      '<div class="body">' + html + '</div>' +
+      '<i class="handle e"></i><i class="handle s"></i><i class="handle se"></i>';
+    desktop.appendChild(win);
+    focusWin(win);
+    win.addEventListener('pointerdown', () => focusWin(win), true);
+
+    const entry = { el: win, minW, minH, maxed: false, prev: null, close: null };
+    wins[appId] = entry;
+    const dockBtn = document.querySelector('.dock button[data-app="' + appId + '"]');
+    if (dockBtn) dockBtn.classList.add('open');
+
+    const bar = win.querySelector('.bar');
+    let drag = null;
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      bar.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, left: win.offsetLeft, top: win.offsetTop };
+    });
+    bar.addEventListener('pointermove', (e) => {
+      if (!drag || entry.maxed) return;
+      const nx = Math.min(window.innerWidth - 64, Math.max(-win.offsetWidth + 64, drag.left + e.clientX - drag.x));
+      const ny = Math.min(window.innerHeight - 70, Math.max(0, drag.top + e.clientY - drag.y));
+      win.style.left = nx + 'px'; win.style.top = ny + 'px';
+    });
+    const endDrag = () => { drag = null; };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    let rs = null;
+    win.querySelectorAll('.handle').forEach(h => {
+      h.addEventListener('pointerdown', (e) => {
+        if (entry.maxed) return;
+        e.stopPropagation();
+        h.setPointerCapture(e.pointerId);
+        const mode = h.classList.contains('se') ? 'se' : h.classList.contains('e') ? 'e' : 's';
+        rs = { mode, x: e.clientX, y: e.clientY, w: win.offsetWidth, h: win.offsetHeight, l: win.offsetLeft, t: win.offsetTop };
+        focusWin(win);
+      });
+      h.addEventListener('pointermove', (e) => {
+        if (!rs) return;
+        const dx = e.clientX - rs.x, dy = e.clientY - rs.y;
+        if (rs.mode !== 's') {
+          const nw = Math.max(entry.minW, Math.min(window.innerWidth - rs.l - 4, rs.w + dx));
+          win.style.width = nw + 'px';
+        }
+        if (rs.mode !== 'e') {
+          const nh = Math.max(entry.minH, Math.min(window.innerHeight - rs.t - 4, rs.h + dy));
+          win.style.height = nh + 'px';
+        }
+      });
+      const end = () => { rs = null; };
+      h.addEventListener('pointerup', end);
+      h.addEventListener('pointercancel', end);
+    });
+
+    function toggleMax() {
+      if (entry.maxed) {
+        entry.maxed = false;
+        win.classList.remove('max');
+        win.style.left = entry.prev.left; win.style.top = entry.prev.top;
+        win.style.width = entry.prev.w; win.style.height = entry.prev.h;
+        win.querySelector('.bmax').innerHTML = '<svg><use href="#i-max"/></svg>';
+        win.querySelector('.bmax').title = 'Развернуть';
+      } else {
+        entry.prev = { left: win.style.left, top: win.style.top, w: win.style.width, h: win.style.height };
+        entry.maxed = true;
+        win.classList.add('max');
+        win.style.left = '0px'; win.style.top = '0px';
+        win.style.width = '100vw'; win.style.height = 'calc(100vh - 36px - 70px)';
+        win.querySelector('.bmax').innerHTML = '<svg><use href="#i-restore"/></svg>';
+        win.querySelector('.bmax').title = 'Свернуть в окно';
+      }
+      focusWin(win);
+    }
+
+    bar.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) toggleMax(); });
+    win.querySelector('.bmax').addEventListener('click', toggleMax);
+    win.querySelector('.bmin').addEventListener('click', () => { win.style.display = 'none'; });
+    win.querySelector('.close').addEventListener('click', () => {
+      win.classList.add('closing');
+      if (o.onClose) o.onClose();
+      delete wins[appId];
+      if (dockBtn) dockBtn.classList.remove('open');
+      setTimeout(() => win.remove(), 170);
+    });
+    entry.close = () => win.querySelector('.close').click();
+    return win;
+  }
+
+  function restore(appId) {
+    const e = wins[appId];
+    if (e) { e.el.style.display = 'flex'; focusWin(e.el); }
+    return !!e;
+  }
+
+  function openTerm() {
+    if (restore('term')) { const i = wins.term.el.querySelector('input'); if (i) i.focus(); return; }
+    const w = makeWindow('term', 'i-term', 'Терминал', 'app-term',
+      '<div class="out"></div><div class="inrow"><span>~$</span><input autocomplete="off" spellcheck="false"></div>',
+      { w: 560, h: 350, minW: 300, minH: 200 });
+    const out = w.querySelector('.out');
+    const input = w.querySelector('input');
+    const print = (t, cls) => {
+      const d = document.createElement('div');
+      if (cls) d.className = cls;
+      d.textContent = t;
+      out.appendChild(d);
+      out.scrollTop = out.scrollHeight;
+    };
+    print('miniOS shell 0.2', 'dim');
+    print('help - список команд', 'dim');
+    print('');
+    const fs = {
+      'readme.txt': 'miniOS - маленькая система в браузере.\nокна таскаются, тянутся за края, разворачиваются двойным кликом по шапке.',
+      'todo.txt': '- доделать Cosmic Signals\n- обновить NetZapret до 1.13.0\n- лечь спать до полуночи',
+    };
+    const hist = [];
+    let hi = 0;
+    const cmds = {
+      help: () => 'help, ls, cat <файл>, echo <текст>, whoami, date, uptime, neofetch, ps, open <терминал|файлы|заметки|калькулятор|змейка|темы>, theme <0-3>, clear, sudo',
+      ls: () => Object.keys(fs).join('   '),
+      cat: (a) => {
+        if (!a[0]) return 'укажи файл: cat readme.txt';
+        return fs[a[0]] ? fs[a[0]] : 'нет такого файла: ' + a[0];
+      },
+      echo: (a) => a.join(' '),
+      whoami: () => 'vlad@minios',
+      date: () => new Date().toString(),
+      uptime: () => 'система работает ' + Math.floor(performance.now() / 1000) + ' сек',
+      ps: () => 'PID  CMD\n1    init\n42   window-manager\n77   terminal\n108  dock',
+      open: (a) => {
+        const map = { 'терминал': 'term', 'файлы': 'files', 'заметки': 'notes', 'калькулятор': 'calc', 'змейка': 'snake', 'темы': 'themes', 'game': 'snake', 'calc': 'calc' };
+        const id = map[(a[0] || '').toLowerCase()];
+        if (!id) return 'что открыть? терминал, файлы, заметки, калькулятор, змейка, темы';
+        if (id === 'term') return 'терминал уже открыт';
+        openApp(id);
+        return 'открываю: ' + a[0];
+      },
+      theme: (a) => {
+        const i = parseInt(a[0], 10);
+        if (isNaN(i) || !themes[i]) return 'выбери тему: ' + themes.map((t, k) => k + ' - ' + t.name).join(', ');
+        applyTheme(i);
+        return 'тема: ' + themes[i].name;
+      },
+      clear: () => { out.innerHTML = ''; return null; },
+      sudo: () => 'ты и так тут главный',
+    };
+    cmds.neofetch = () => [
+      '  ◆◆◆◆◆◆◆    vlad@minios',
+      ' ◆   ◆◆◆  ◆   ------------',
+      ' ◆◆◆◆◆ ◆◆◆◆   OS: miniOS 0.2',
+      '  ◆◆◆◆◆◆◆◆    Shell: js',
+      '              WM: window-manager',
+      '              CPU: Ryzen 7 5800X',
+      '              GPU: RX 6900 XT',
+      '              Uptime: ' + Math.floor(performance.now() / 1000) + 's',
+    ].join('\n');
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const raw = input.value.trim();
+        input.value = '';
+        print('~$ ' + raw, 'cmd');
+        if (!raw) return;
+        hist.push(raw); hi = hist.length;
+        const parts = raw.split(/\s+/);
+        const cmd = parts.shift().toLowerCase();
+        const fn = cmds[cmd];
+        if (!fn) { print('команда не найдена: ' + cmd + ' (попробуй help)', 'dim'); return; }
+        const res = fn(parts);
+        if (res !== null && res !== undefined) print(res);
+        print('');
+      } else if (e.key === 'ArrowUp') {
+        if (hi > 0) { hi--; input.value = hist[hi]; }
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; }
+        e.preventDefault();
+      }
+    });
+    w.addEventListener('pointerdown', () => { setTimeout(() => input.focus(), 0); });
+    setTimeout(() => input.focus(), 100);
+  }
+
+  const TREE = {
+    root: {
+      label: 'Домашняя',
+      items: [
+        { name: 'readme.txt', type: 'file', text: 'miniOS 0.2\n\nМаленькая система в браузере.\nПриложения: терминал, файлы, заметки, калькулятор, змейка, темы.\nОкна тянутся за правый край, низ и угол.' },
+        { name: 'todo.txt', type: 'file', text: 'Мои дела:\n- доделать Cosmic Signals\n- обновить NetZapret до 1.13.0\n- не забыть про сон' },
+        { name: 'Заметки', type: 'folder', key: 'notes' },
+        { name: 'Колледж', type: 'folder', key: 'college' },
+        { name: 'Проекты', type: 'folder', key: 'projects' },
+      ],
+    },
+    notes: {
+      label: 'Заметки',
+      items: [
+        { name: 'идеи.txt', type: 'file', text: '1. мини-ос с окнами\n2. аркада про радио\n3. бот для расписания' },
+        { name: 'пароли_шутка.txt', type: 'file', text: 'пароль от всего: 12345678\nшутка, не сохраняй так' },
+      ],
+    },
+    college: {
+      label: 'Колледж',
+      items: [
+        { name: 'расписание.txt', type: 'file', text: 'пн: пары с 9:00\nвт: пары с 9:00\nср: пары с 9:00\nчт: пары с 9:00\nпт: пары с 9:00\nсб: свобода' },
+      ],
+    },
+    projects: {
+      label: 'Проекты',
+      items: [
+        { name: 'Cosmic Signals', type: 'folder', key: 'cosmic' },
+        { name: 'Сеть с нуля', type: 'folder', key: 'net' },
+      ],
+    },
+    cosmic: {
+      label: 'Cosmic Signals',
+      items: [
+        { name: 'идея.txt', type: 'file', text: 'Станция «Рубеж-12», зима 2014.\nОператор ловит сигнал, ведёт журнал, отвечает коллегам.\n7 финалов, 14 дней, один стол и два монитора.' },
+      ],
+    },
+    net: {
+      label: 'Сеть с нуля',
+      items: [
+        { name: 'план.txt', type: 'file', text: 'Гайд по Linux для первокурсников.\nТёмная тема, простые слова, реальные фото.' },
+      ],
+    },
+  };
+
+  function openFiles() {
+    if (restore('files')) return;
+    const w = makeWindow('files', 'i-files', 'Файлы', 'app-files',
+      '<div class="flist"></div><div class="fview">выбери файл слева</div>',
+      { w: 500, h: 320, minW: 320, minH: 220 });
+    const list = w.querySelector('.flist');
+    const view = w.querySelector('.fview');
+    const stack = ['root'];
+
+    function render() {
+      const key = stack[stack.length - 1];
+      const node = TREE[key];
+      list.innerHTML = '';
+      if (stack.length > 1) {
+        const back = document.createElement('div');
+        back.className = 'fitem';
+        back.innerHTML = '<svg><use href="#i-back"/></svg>..';
+        back.addEventListener('click', () => { stack.pop(); view.textContent = 'выбери файл слева'; render(); });
+        list.appendChild(back);
+      }
+      node.items.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'fitem';
+        row.innerHTML = '<svg><use href="#i-' + (it.type === 'folder' ? 'folder' : 'file') + '"/></svg>' + it.name;
+        row.addEventListener('click', () => {
+          if (it.type === 'folder') { stack.push(it.key); view.textContent = 'выбери файл слева'; render(); }
+          else {
+            list.querySelectorAll('.fitem').forEach(x => x.classList.remove('on'));
+            row.classList.add('on');
+            view.textContent = it.text;
+          }
+        });
+        list.appendChild(row);
+      });
+    }
+    render();
+  }
+
+  function openNotes() {
+    if (restore('notes')) return;
+    const w = makeWindow('notes', 'i-notes', 'Заметки', 'app-notes',
+      '<textarea placeholder="Пиши сюда..."></textarea><div class="state"><span><svg><use href="#i-check"/></svg><i id="nstate">сохранено</i></span><i id="ncount">0 знаков</i></div>',
+      { w: 360, h: 300, minW: 260, minH: 200 });
+    const ta = w.querySelector('textarea');
+    const st = w.querySelector('#nstate');
+    const cnt = w.querySelector('#ncount');
+    function upd() {
+      st.textContent = 'сохраняю...';
+      cnt.textContent = ta.value.length + ' знаков';
+      clearTimeout(ta._t);
+      ta._t = setTimeout(() => { try { localStorage.setItem('minios_notes', ta.value); } catch (e) {} st.textContent = 'сохранено'; }, 300);
+    }
+    try { ta.value = localStorage.getItem('minios_notes') || ''; } catch (e) {}
+    cnt.textContent = ta.value.length + ' знаков';
+    ta.addEventListener('input', upd);
+  }
+
+  function openCalc() {
+    if (restore('calc')) return;
+    const keys = ['C', '(', ')', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '⌫', '='];
+    const html = '<div class="calc-screen"><div class="expr"> </div><div class="res">0</div></div><div class="calc-keys">' +
+      keys.map(k => {
+        const isOp = '÷×−+()'.includes(k);
+        const cls = k === '=' ? 'eq' : isOp ? 'op' : '';
+        return '<button class="' + cls + '" data-k="' + k + '">' + k + '</button>';
+      }).join('') + '</div>';
+    const w = makeWindow('calc', 'i-calc', 'Калькулятор', 'app-calc', html, { w: 300, h: 390, minW: 230, minH: 300 });
+    const exprEl = w.querySelector('.expr');
+    const resEl = w.querySelector('.res');
+    let expr = '';
+    function calcEval(s) {
+      const clean = s.replace(/÷/g, '/').replace(/×/g, '*').replace(/−/g, '-').replace(/,/g, '.');
+      if (!/^[0-9+\-*/().%\s]+$/.test(clean)) return null;
+      const r = Function('"use strict";return (' + clean + ')')();
+      if (typeof r !== 'number' || !isFinite(r)) return null;
+      return r;
+    }
+    function preview(s) {
+      try {
+        const r = calcEval(s);
+        if (r === null) return '...';
+        return String(Math.round(r * 1e10) / 1e10);
+      } catch (e) { return '...'; }
+    }
+    function show() {
+      exprEl.textContent = expr || ' ';
+      resEl.textContent = expr ? preview(expr) : '0';
+    }
+    function press(k) {
+      if (k === 'C') { expr = ''; show(); return; }
+      if (k === '⌫') { expr = expr.slice(0, -1); show(); return; }
+      if (k === '=') {
+        try {
+          const r = calcEval(expr);
+          if (r === null) { resEl.textContent = 'ошибка'; return; }
+          const out = String(Math.round(r * 1e10) / 1e10);
+          exprEl.textContent = expr + ' =';
+          resEl.textContent = out;
+          expr = out;
+          return;
+        } catch (e) { resEl.textContent = 'ошибка'; return; }
+      }
+      const last = expr.slice(-1);
+      if ('+−×÷'.includes(k) && '+−×÷'.includes(last)) expr = expr.slice(0, -1);
+      expr += k;
+      show();
+    }
+    w.querySelectorAll('.calc-keys button').forEach(b => b.addEventListener('click', () => press(b.dataset.k)));
+  }
+
+  function openSnake() {
+    if (restore('snake')) return;
+    const pad =
+      '<div class="snake-pad"><i class="sp"></i><button data-d="up"><svg><use href="#i-up"/></svg></button><i class="sp"></i>' +
+      '<button data-d="left"><svg><use href="#i-left"/></svg></button>' +
+      '<button data-d="down"><svg><use href="#i-down"/></svg></button>' +
+      '<button data-d="right"><svg><use href="#i-right"/></svg></button></div>' +
+      '<div class="snake-tip">стрелки, WASD или кнопки</div>';
+    const w = makeWindow('snake', 'i-snake', 'Змейка', 'app-snake',
+      '<div class="snake-top"><span>счёт: <b id="sScore">0</b></span><span>рекорд: <b id="sBest">0</b></span></div>' +
+      '<canvas id="sc" width="528" height="528"></canvas>' + pad,
+      { w: 340, h: 430, minW: 290, minH: 380 });
+    const cv = w.querySelector('#sc');
+    const g = cv.getContext('2d');
+    g.scale(2, 2);
+    const scoreEl = w.querySelector('#sScore');
+    const bestEl = w.querySelector('#sBest');
+    const SIZE = 264, N = 13, S = SIZE / N;
+    const snake = { body: [{ x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }], dir: { x: 1, y: 0 }, next: { x: 1, y: 0 }, food: { x: 9, y: 6 }, score: 0, alive: true, acc: 0, last: 0, raf: 0 };
+    let stored = 0;
+    try { stored = parseInt(localStorage.getItem('minios_snake') || '0', 10) || 0; } catch (e) {}
+    bestEl.textContent = stored;
+
+    function placeFood() {
+      for (let i = 0; i < 100; i++) {
+        const p = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) };
+        if (!snake.body.some(s => s.x === p.x && s.y === p.y)) { snake.food = p; return; }
+      }
+    }
+    function reset() {
+      snake.body = [{ x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }];
+      snake.dir = { x: 1, y: 0 }; snake.next = { x: 1, y: 0 };
+      snake.score = 0; snake.alive = true; snake.acc = 0;
+      placeFood();
+      scoreEl.textContent = '0';
+    }
+    function setDir(nx, ny) {
+      if (nx === -snake.dir.x && ny === -snake.dir.y) return;
+      snake.next = { x: nx, y: ny };
+      if (!snake.alive) reset();
+    }
+    function step() {
+      if (!snake.alive) return;
+      snake.dir = snake.next;
+      const head = { x: snake.body[0].x + snake.dir.x, y: snake.body[0].y + snake.dir.y };
+      if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || snake.body.some((s, i) => i < snake.body.length - 1 && s.x === head.x && s.y === head.y)) {
+        snake.alive = false;
+        if (snake.score > stored) { stored = snake.score; bestEl.textContent = stored; try { localStorage.setItem('minios_snake', String(stored)); } catch (e) {} }
+        return;
+      }
+      snake.body.unshift(head);
+      if (head.x === snake.food.x && head.y === snake.food.y) {
+        snake.score++;
+        scoreEl.textContent = String(snake.score);
+        placeFood();
+      } else snake.body.pop();
+    }
+    function rr(x, y, ww, hh, r) {
+      g.beginPath();
+      g.moveTo(x + r, y);
+      g.arcTo(x + ww, y, x + ww, y + hh, r);
+      g.arcTo(x + ww, y + hh, x, y + hh, r);
+      g.arcTo(x, y + hh, x, y, r);
+      g.arcTo(x, y, x + ww, y, r);
+      g.closePath();
+    }
+    function draw() {
+      g.clearRect(0, 0, SIZE, SIZE);
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        g.fillStyle = (i + j) % 2 ? 'rgba(255,255,255,.016)' : 'rgba(255,255,255,.03)';
+        g.fillRect(i * S, j * S, S, S);
+      }
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#78b9a8';
+      snake.body.forEach((s, i) => {
+        g.globalAlpha = i === 0 ? 1 : Math.max(0.3, 0.82 - i * 0.05);
+        g.fillStyle = accent;
+        rr(s.x * S + 1.5, s.y * S + 1.5, S - 3, S - 3, 5);
+        g.fill();
+      });
+      g.globalAlpha = 1;
+      g.fillStyle = '#e0985a';
+      g.beginPath();
+      g.arc(snake.food.x * S + S / 2, snake.food.y * S + S / 2, S * 0.3, 0, Math.PI * 2);
+      g.fill();
+      if (!snake.alive) {
+        g.fillStyle = 'rgba(8,11,14,.76)';
+        g.fillRect(0, 0, SIZE, SIZE);
+        g.fillStyle = '#e8e4da';
+        g.textAlign = 'center';
+        g.font = '600 17px Georgia, serif';
+        g.fillText('конец', SIZE / 2, SIZE / 2 - 6);
+        g.font = '12px Bahnschrift, sans-serif';
+        g.fillStyle = 'rgba(232,228,218,.7)';
+        g.fillText('счёт ' + snake.score + ' · нажми стрелку', SIZE / 2, SIZE / 2 + 16);
+      }
+    }
+    function loop(t) {
+      if (!wins.snake) return;
+      if (!snake.last) snake.last = t;
+      snake.acc += Math.min(60, t - snake.last);
+      snake.last = t;
+      const speed = Math.max(85, 160 - snake.score * 6);
+      let guard = 0;
+      while (snake.acc >= speed && guard++ < 3) { snake.acc -= speed; step(); }
+      draw();
+      snake.raf = requestAnimationFrame(loop);
+    }
+    snake.raf = requestAnimationFrame(loop);
+    w.querySelectorAll('.snake-pad button').forEach(b => {
+      b.addEventListener('click', () => {
+        const d = b.dataset.d;
+        if (d === 'up') setDir(0, -1);
+        if (d === 'down') setDir(0, 1);
+        if (d === 'left') setDir(-1, 0);
+        if (d === 'right') setDir(1, 0);
+      });
+    });
+    let tx = 0, ty = 0;
+    cv.addEventListener('pointerdown', (e) => { tx = e.clientX; ty = e.clientY; });
+    cv.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - tx, dy = e.clientY - ty;
+      if (Math.abs(dx) < 14 && Math.abs(dy) < 14) { if (!snake.alive) reset(); return; }
+      if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
+      else setDir(0, dy > 0 ? 1 : -1);
+    });
+  }
+
+  function openThemes() {
+    if (restore('themes')) return;
+    const btns = themes.map((t, i) =>
+      '<button data-i="' + i + '" class="' + (i === themeIdx ? 'on' : '') + '"><span class="sw" style="background:' + t.sw + '"></span>' +
+      '<span class="txt">' + t.name + '</span><span class="check"><svg><use href="#i-check"/></svg></span></button>'
+    ).join('');
+    const w = makeWindow('themes', 'i-themes', 'Темы', 'app-themes', '<p>Настроение рабочего стола</p>' + btns, { w: 320, h: 320, minW: 250, minH: 220 });
+    w.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        w.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        applyTheme(parseInt(b.dataset.i, 10));
+      });
+    });
+  }
+
+  const apps = { term: openTerm, files: openFiles, notes: openNotes, calc: openCalc, snake: openSnake, themes: openThemes };
+  function openApp(id) { if (apps[id]) apps[id](); }
+  document.querySelectorAll('[data-app]').forEach(el => {
+    el.addEventListener('click', () => openApp(el.dataset.app));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const sn = wins.snake;
+    if (!sn || sn.el.style.display === 'none') return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const k = e.key.toLowerCase();
+    let d = null;
+    if (k === 'arrowup' || k === 'w' || k === 'ц') d = 'up';
+    if (k === 'arrowdown' || k === 's' || k === 'ы') d = 'down';
+    if (k === 'arrowleft' || k === 'a' || k === 'ф') d = 'left';
+    if (k === 'arrowright' || k === 'd' || k === 'в') d = 'right';
+    if (!d) return;
+    e.preventDefault();
+    const btn = sn.el.querySelector('.snake-pad button[data-d="' + d + '"]');
+    if (btn) btn.click();
+  });
+
+  setTimeout(() => openTerm(), 200);
+})();
+</script>
+</body>
+</html>
