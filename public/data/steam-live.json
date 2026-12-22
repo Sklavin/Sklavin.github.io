@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:36:33.948Z",
+  "updatedAt": "2026-12-22T13:29:57.870Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 33,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "skate.",
+          "appid": 3354750,
+          "hours": 8.6,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/29e9d8f346701c260386e70fb0b17f222ad1bd5c/capsule_231x87.jpg?t=1796831761",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/79c5a87b61a396cc6e6b69e3a083727f175dea83/header.jpg?t=1796831761",
+          "lastPlayed": "21 декабря",
+          "lastPlayedISO": "2026-12-21"
+        },
         {
           "title": "s&box",
           "appid": 590830,
@@ -26,15 +35,6 @@
           "hours": 1.1,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/ba51d74a29dc4f6167ff9410d5fe8ae42235fd68/capsule_231x87.jpg?t=1785282057",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/3848aafeb6e5cff40cbf6210c34413f3034150da/header.jpg?t=1785282057",
-          "lastPlayed": "21 декабря",
-          "lastPlayedISO": "2026-12-21"
-        },
-        {
-          "title": "Yakuza Kiwami 2",
-          "appid": 3717340,
-          "hours": 0.2,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3717340/78a7982f2c48b89ef00024fe4fb7134e5e4a4e03/capsule_231x87.jpg?t=1797348518",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3717340/894621031b664c828e8114c42934a098e38d182b/header.jpg?t=1797348518",
           "lastPlayed": "21 декабря",
           "lastPlayedISO": "2026-12-21"
         }
@@ -185,6 +185,13 @@
       },
       "htmlRecent": [
         {
+          "title": "skate.",
+          "appid": 3354750,
+          "hours": 8.6,
+          "lastPlayed": "21 декабря",
+          "lastPlayedISO": "2026-12-21"
+        },
+        {
           "title": "s&box",
           "appid": 590830,
           "hours": 0.4,
@@ -197,16 +204,9 @@
           "hours": 1.1,
           "lastPlayed": "21 декабря",
           "lastPlayedISO": "2026-12-21"
-        },
-        {
-          "title": "Yakuza Kiwami 2",
-          "appid": 3717340,
-          "hours": 0.2,
-          "lastPlayed": "21 декабря",
-          "lastPlayedISO": "2026-12-21"
         }
       ],
-      "refreshAt": 1797917793241,
+      "refreshAt": 1797946197098,
       "networkDegraded": false
     },
     "javierping": {
@@ -659,7 +659,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1797917793241,
+      "refreshAt": 1797946197098,
       "networkDegraded": false
     }
   }
