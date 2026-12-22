@@ -1,11 +1,13 @@
+/* miniOS 0.6 - игры и погода */
+
 function openSnake() {
   if (restore('snake')) return;
   const pad =
-    '<div class="snake-pad"><i class="sp"></i><button data-d="up"><svg><use href="#i-up"/></svg></button><i class="sp"></i>' +
-    '<button data-d="left"><svg><use href="#i-left"/></svg></button>' +
-    '<button data-d="down"><svg><use href="#i-down"/></svg></button>' +
-    '<button data-d="right"><svg><use href="#i-right"/></svg></button></div>' +
-    '<div class="snake-tip">стрелки, WASD или кнопки</div>';
+    '<div class="snake-pad"><i class="sp"></i><button data-d="up">' + svgIcon('i-up') + '</button><i class="sp"></i>' +
+    '<button data-d="left">' + svgIcon('i-left') + '</button>' +
+    '<button data-d="down">' + svgIcon('i-down') + '</button>' +
+    '<button data-d="right">' + svgIcon('i-right') + '</button></div>' +
+    '<div class="snake-tip">стрелки, WASD, свайп или кнопки</div>';
   const w = makeWindow('snake', 'i-snake', 'Змейка', 'app-snake',
     '<div class="snake-top"><span>счёт: <b id="sScore">0</b></span><span>рекорд: <b id="sBest">0</b></span></div>' +
     '<canvas id="sc" width="528" height="528"></canvas>' + pad,
@@ -17,8 +19,7 @@ function openSnake() {
   const bestEl = w.querySelector('#sBest');
   const SIZE = 264, N = 13, S = SIZE / N;
   const snake = { body: [{ x: 5, y: 6 }, { x: 4, y: 6 }, { x: 3, y: 6 }], dir: { x: 1, y: 0 }, next: { x: 1, y: 0 }, food: { x: 9, y: 6 }, score: 0, alive: true, acc: 0, last: 0, raf: 0 };
-  let stored = 0;
-  try { stored = parseInt(localStorage.getItem('minios_snake') || '0', 10) || 0; } catch (e) {}
+  let stored = parseInt(lsGet('minios_snake', '0'), 10) || 0;
   bestEl.textContent = stored;
 
   function placeFood() {
@@ -45,7 +46,7 @@ function openSnake() {
     const head = { x: snake.body[0].x + snake.dir.x, y: snake.body[0].y + snake.dir.y };
     if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || snake.body.some((s, i) => i < snake.body.length - 1 && s.x === head.x && s.y === head.y)) {
       snake.alive = false;
-      if (snake.score > stored) { stored = snake.score; bestEl.textContent = stored; try { localStorage.setItem('minios_snake', String(stored)); } catch (e) {} }
+      if (snake.score > stored) { stored = snake.score; bestEl.textContent = stored; lsSet('minios_snake', stored); }
       return;
     }
     snake.body.unshift(head);
@@ -65,12 +66,17 @@ function openSnake() {
     g.closePath();
   }
   function draw() {
+    const cs = getComputedStyle(document.documentElement);
+    const ink = cs.getPropertyValue('--ink').trim() || '#f1f1f0';
+    const accent = cs.getPropertyValue('--accent').trim() || '#e6e6e6';
+    const bg = cs.getPropertyValue('--bg1').trim() || '#000';
     g.clearRect(0, 0, SIZE, SIZE);
+    g.fillStyle = ink;
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-      g.fillStyle = (i + j) % 2 ? 'rgba(255,255,255,.016)' : 'rgba(255,255,255,.03)';
+      g.globalAlpha = (i + j) % 2 ? .025 : .05;
       g.fillRect(i * S, j * S, S, S);
     }
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#78b9a8';
+    g.globalAlpha = 1;
     snake.body.forEach((s, i) => {
       g.globalAlpha = i === 0 ? 1 : Math.max(0.3, 0.82 - i * 0.05);
       g.fillStyle = accent;
@@ -83,15 +89,18 @@ function openSnake() {
     g.arc(snake.food.x * S + S / 2, snake.food.y * S + S / 2, S * 0.3, 0, Math.PI * 2);
     g.fill();
     if (!snake.alive) {
-      g.fillStyle = 'rgba(8,11,14,.76)';
+      g.globalAlpha = .74;
+      g.fillStyle = bg;
       g.fillRect(0, 0, SIZE, SIZE);
-      g.fillStyle = '#e8e4da';
+      g.globalAlpha = 1;
+      g.fillStyle = ink;
       g.textAlign = 'center';
       g.font = '600 17px Georgia, serif';
       g.fillText('конец', SIZE / 2, SIZE / 2 - 6);
+      g.globalAlpha = .7;
       g.font = '12px Bahnschrift, sans-serif';
-      g.fillStyle = 'rgba(232,228,218,.7)';
       g.fillText('счёт ' + snake.score + ' · нажми стрелку', SIZE / 2, SIZE / 2 + 16);
+      g.globalAlpha = 1;
     }
   }
   function loop(t) {
@@ -134,8 +143,7 @@ function open2048() {
   const board = w.querySelector('#g2Board');
   const scoreEl = w.querySelector('#g2Score');
   const bestEl = w.querySelector('#g2Best');
-  let best = 0;
-  try { best = parseInt(localStorage.getItem('minios_2048') || '0', 10) || 0; } catch (e) {}
+  let best = parseInt(lsGet('minios_2048', '0'), 10) || 0;
   bestEl.textContent = best;
   let g = new Array(16).fill(0), score = 0, over = false, won = false;
 
@@ -155,7 +163,7 @@ function open2048() {
       board.appendChild(c);
     }
     scoreEl.textContent = score;
-    if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('minios_2048', String(best)); } catch (e) {} }
+    if (score > best) { best = score; bestEl.textContent = best; lsSet('minios_2048', best); }
   }
   function reset() {
     g = new Array(16).fill(0); score = 0; over = false; won = false;
@@ -255,7 +263,7 @@ function openWeather() {
       const day = document.createElement('div');
       day.className = 'w-day';
       day.innerHTML = '<b>' + (i === 0 ? 'сегодня' : dn[new Date(ds + 'T12:00:00').getDay()]) + '</b>' +
-        '<svg><use href="#i-' + wd[0] + '"/></svg>' +
+        svgIcon('i-' + wd[0]) +
         '<span>' + Math.round(d.daily.temperature_2m_max[i]) + '° / ' + Math.round(d.daily.temperature_2m_min[i]) + '°</span>';
       days.appendChild(day);
     });
