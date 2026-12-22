@@ -1,90 +1,132 @@
-const TREE = {
-  root: {
-    label: 'Домашняя',
-    items: [
-      { name: 'readme.txt', type: 'file', text: 'miniOS 0.3\n\nМаленькая система в браузере.\nПриложения: терминал, файлы, заметки, калькулятор, змейка, 2048, погода, темы.\nОкна тянутся за правый край, низ и угол. Кинь окно к верху или к боку, оно прилипнет.' },
-      { name: 'todo.txt', type: 'file', text: 'Мои дела:\n- доделать Cosmic Signals\n- обновить NetZapret до 1.13.0\n- не забыть про сон' },
-      { name: 'Заметки', type: 'folder', key: 'notes' },
-      { name: 'Колледж', type: 'folder', key: 'college' },
-      { name: 'Проекты', type: 'folder', key: 'projects' },
-    ],
-  },
-  notes: {
-    label: 'Заметки',
-    items: [
-      { name: 'идеи.txt', type: 'file', text: '1. мини-ос с окнами\n2. аркада про радио\n3. бот для расписания' },
-      { name: 'пароли_шутка.txt', type: 'file', text: 'пароль от всего: 12345678\nшутка, не сохраняй так' },
-    ],
-  },
-  college: {
-    label: 'Колледж',
-    items: [
-      { name: 'расписание.txt', type: 'file', text: 'пн: пары с 9:00\nвт: пары с 9:00\nср: пары с 9:00\nчт: пары с 9:00\nпт: пары с 9:00\nсб: свобода' },
-    ],
-  },
-  projects: {
-    label: 'Проекты',
-    items: [
-      { name: 'Cosmic Signals', type: 'folder', key: 'cosmic' },
-      { name: 'Сеть с нуля', type: 'folder', key: 'net' },
-    ],
-  },
-  cosmic: {
-    label: 'Cosmic Signals',
-    items: [
-      { name: 'идея.txt', type: 'file', text: 'Станция «Рубеж-12», зима 2014.\nОператор ловит сигнал, ведёт журнал, отвечает коллегам.\n7 финалов, 14 дней, один стол и два монитора.' },
-    ],
-  },
-  net: {
-    label: 'Сеть с нуля',
-    items: [
-      { name: 'план.txt', type: 'file', text: 'Гайд по Linux для первокурсников.\nТёмная тема, простые слова, реальные фото.' },
-    ],
-  },
-};
+/* miniOS 0.6 - Файлы, Заметки, Калькулятор */
 
 function openFiles() {
   if (restore('files')) return;
   const w = makeWindow('files', 'i-files', 'Файлы', 'app-files',
-    '<div class="flist"></div><div class="fview">выбери файл слева</div>',
-    { w: 500, h: 320, minW: 320, minH: 220 });
+    '<div class="fbar"><span class="fpath" id="fpath">/home/vlad</span><div class="factions">' +
+      '<button id="fNewFile" title="Новый файл">' + svgIcon('i-fileplus') + '</button>' +
+      '<button id="fNewDir" title="Новая папка">' + svgIcon('i-dirplus') + '</button>' +
+      '<button id="fRen" title="Переименовать">' + svgIcon('i-pencil') + '</button>' +
+      '<button id="fDel" title="Удалить">' + svgIcon('i-trash') + '</button>' +
+    '</div></div>' +
+    '<div class="fmain"><div class="flist"></div>' +
+    '<div class="fview"><textarea id="ftext" spellcheck="false"></textarea><div class="fempty" id="fempty">выбери файл</div></div></div>',
+    { w: 540, h: 360, minW: 300, minH: 240 });
   const list = w.querySelector('.flist');
-  const view = w.querySelector('.fview');
-  const stack = ['root'];
+  const view = w.querySelector('#ftext');
+  const empty = w.querySelector('#fempty');
+  const pathEl = w.querySelector('#fpath');
+  let cwd = HOME, sel = null;
 
+  function clearView() {
+    sel = null;
+    view.value = '';
+    empty.classList.remove('off');
+    empty.textContent = 'выбери файл';
+  }
+  function showFile(name) {
+    const node = fsNode(fsResolve(cwd, name));
+    if (!node || node.type !== 'file') return;
+    sel = name;
+    view.value = node.text || '';
+    empty.classList.add('off');
+  }
   function render() {
-    const key = stack[stack.length - 1];
-    const node = TREE[key];
+    const node = fsNode(cwd);
+    if (!node || node.type !== 'dir') { cwd = HOME; return render(); }
+    pathEl.textContent = cwd === HOME ? 'Домашняя' : cwd;
     list.innerHTML = '';
-    if (stack.length > 1) {
+    if (cwd !== '/') {
       const back = document.createElement('div');
       back.className = 'fitem';
-      back.innerHTML = '<svg><use href="#i-back"/></svg>..';
-      back.addEventListener('click', () => { stack.pop(); view.textContent = 'выбери файл слева'; render(); });
+      back.innerHTML = svgIcon('i-back') + '<span>..</span>';
+      back.addEventListener('click', () => { cwd = fsResolve(cwd, '..'); clearView(); render(); });
       list.appendChild(back);
     }
-    node.items.forEach(it => {
+    const names = Object.keys(node.children).sort((a, b) => {
+      const A = node.children[a], B = node.children[b];
+      const da = A.type === 'dir' ? 0 : 1, db = B.type === 'dir' ? 0 : 1;
+      return da - db || a.localeCompare(b, 'ru');
+    });
+    if (!names.length) {
+      const e = document.createElement('div');
+      e.className = 'fitem';
+      e.style.color = 'var(--ink-faint)';
+      e.style.cursor = 'default';
+      e.textContent = 'пусто';
+      list.appendChild(e);
+    }
+    names.forEach(name => {
+      const it = node.children[name];
       const row = document.createElement('div');
-      row.className = 'fitem';
-      row.innerHTML = '<svg><use href="#i-' + (it.type === 'folder' ? 'folder' : 'file') + '"/></svg>' + it.name;
+      row.className = 'fitem' + (name === sel ? ' on' : '');
+      row.innerHTML = svgIcon(it.type === 'dir' ? 'i-folder' : 'i-file') + '<span>' + name + '</span>';
       row.addEventListener('click', () => {
-        if (it.type === 'folder') { stack.push(it.key); view.textContent = 'выбери файл слева'; render(); }
-        else {
-          list.querySelectorAll('.fitem').forEach(x => x.classList.remove('on'));
-          row.classList.add('on');
-          view.textContent = it.text;
-        }
+        if (it.type === 'dir') { cwd = fsResolve(cwd, name); clearView(); render(); return; }
+        list.querySelectorAll('.fitem').forEach(x => x.classList.remove('on'));
+        row.classList.add('on');
+        showFile(name);
       });
       list.appendChild(row);
     });
   }
+
+  let saveT = null;
+  view.addEventListener('input', () => {
+    if (!sel) return;
+    clearTimeout(saveT);
+    saveT = setTimeout(() => {
+      const node = fsNode(fsResolve(cwd, sel));
+      if (node && node.type === 'file') { node.text = view.value; fsSave(); }
+    }, 300);
+  });
+
+  w.querySelector('#fNewFile').addEventListener('click', () => {
+    const name = (prompt('Имя файла', 'новый.txt') || '').trim();
+    if (!name) return;
+    if (name.includes('/')) { toast('в имени не должно быть /'); return; }
+    if (fsNode(fsResolve(cwd, name))) { toast('уже есть: ' + name); return; }
+    fsWrite(cwd, name, '');
+    render();
+    const row = Array.from(list.querySelectorAll('.fitem')).find(r => r.textContent.trim() === name);
+    if (row) row.click();
+  });
+  w.querySelector('#fNewDir').addEventListener('click', () => {
+    const name = (prompt('Имя папки', 'новая') || '').trim();
+    if (!name) return;
+    if (name.includes('/')) { toast('в имени не должно быть /'); return; }
+    if (fsNode(fsResolve(cwd, name))) { toast('уже есть: ' + name); return; }
+    fsMkdir(cwd, name);
+    render();
+  });
+  w.querySelector('#fRen').addEventListener('click', () => {
+    if (!sel) { toast('выбери файл или папку'); return; }
+    const old = sel;
+    const name = (prompt('Новое имя', old) || '').trim();
+    if (!name || name === old) return;
+    if (name.includes('/')) { toast('в имени не должно быть /'); return; }
+    if (fsRename(fsResolve(cwd, old), name)) {
+      const node = fsNode(fsResolve(cwd, name));
+      if (node && node.type === 'file') sel = name; else clearView();
+      render();
+    } else toast('не получилось: уже есть ' + name);
+  });
+  w.querySelector('#fDel').addEventListener('click', () => {
+    if (!sel) { toast('выбери файл или папку'); return; }
+    const name = sel;
+    if (!confirm('Удалить "' + name + '"?')) return;
+    fsDelete(fsResolve(cwd, name));
+    clearView();
+    render();
+  });
+
   render();
 }
 
 function openNotes() {
   if (restore('notes')) return;
   const w = makeWindow('notes', 'i-notes', 'Заметки', 'app-notes',
-    '<textarea placeholder="Пиши сюда..."></textarea><div class="state"><span><svg><use href="#i-check"/></svg><i id="nstate">сохранено</i></span><i id="ncount">0 знаков</i></div>',
+    '<textarea placeholder="Пиши сюда..."></textarea><div class="state"><span>' + svgIcon('i-check') + '<i id="nstate">сохранено</i></span><i id="ncount">0 знаков</i></div>',
     { w: 360, h: 300, minW: 260, minH: 200 });
   const ta = w.querySelector('textarea');
   const st = w.querySelector('#nstate');
@@ -93,9 +135,9 @@ function openNotes() {
     st.textContent = 'сохраняю...';
     cnt.textContent = ta.value.length + ' знаков';
     clearTimeout(ta._t);
-    ta._t = setTimeout(() => { try { localStorage.setItem('minios_notes', ta.value); } catch (e) {} st.textContent = 'сохранено'; }, 300);
+    ta._t = setTimeout(() => { lsSet('minios_notes', ta.value); st.textContent = 'сохранено'; }, 300);
   }
-  try { ta.value = localStorage.getItem('minios_notes') || ''; } catch (e) {}
+  ta.value = lsGet('minios_notes', '');
   cnt.textContent = ta.value.length + ' знаков';
   ta.addEventListener('input', upd);
 }
