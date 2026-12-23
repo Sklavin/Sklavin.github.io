@@ -1,16 +1,25 @@
 {
-  "updatedAt": "2026-12-23T09:34:45.972Z",
+  "updatedAt": "2026-12-23T18:39:48.401Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
       "nickname": "Javops",
       "url": "https://steamcommunity.com/id/javops/",
-      "avatar": "https://avatars.akamai.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/bf00b41ee0de5f2168b3b36636f6c898d6c682c9_full.jpg",
       "privacy": "public",
       "level": 3,
-      "libraryCount": 33,
+      "libraryCount": 31,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "s&box",
+          "appid": 590830,
+          "hours": 1.8,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/a7026575473792b54bcd47f3a1f5bdfdd214aca7/capsule_231x87.jpg?t=1797601248",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/950e1a6fc78471d0e622e7f1c41ef2532b0e4ec3/header.jpg?t=1797601248",
+          "lastPlayed": "23 декабря",
+          "lastPlayedISO": "2026-12-23"
+        },
         {
           "title": "ROB RUN",
           "appid": 4262460,
@@ -28,19 +37,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/79c5a87b61a396cc6e6b69e3a083727f175dea83/header.jpg?t=1796831761",
           "lastPlayed": "21 декабря",
           "lastPlayedISO": "2026-12-21"
-        },
-        {
-          "title": "s&box",
-          "appid": 590830,
-          "hours": 0.4,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/a7026575473792b54bcd47f3a1f5bdfdd214aca7/capsule_231x87.jpg?t=1797601248",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/950e1a6fc78471d0e622e7f1c41ef2532b0e4ec3/header.jpg?t=1797601248",
-          "lastPlayed": "21 декабря",
-          "lastPlayedISO": "2026-12-21"
         }
       ],
       "library": {
-        "totalHours": 222.99999999999997,
+        "totalHours": 224.39999999999998,
         "appsWithTime": 68,
         "hoursByAppId": {
           "440": 0.6,
@@ -61,7 +61,7 @@
           "460920": 1.2,
           "477160": 1.1,
           "552520": 3.7,
-          "590830": 0.4,
+          "590830": 1.8,
           "629760": 0.8,
           "632810": 1.6,
           "668580": 1.7,
@@ -185,6 +185,13 @@
       },
       "htmlRecent": [
         {
+          "title": "s&box",
+          "appid": 590830,
+          "hours": 1.8,
+          "lastPlayed": "23 декабря",
+          "lastPlayedISO": "2026-12-23"
+        },
+        {
           "title": "ROB RUN",
           "appid": 4262460,
           "hours": 1.6,
@@ -197,22 +204,15 @@
           "hours": 8.6,
           "lastPlayed": "21 декабря",
           "lastPlayedISO": "2026-12-21"
-        },
-        {
-          "title": "s&box",
-          "appid": 590830,
-          "hours": 0.4,
-          "lastPlayed": "21 декабря",
-          "lastPlayedISO": "2026-12-21"
         }
       ],
-      "refreshAt": 1798018484771,
+      "refreshAt": 1798051187330,
       "networkDegraded": false
     },
     "javierping": {
       "nickname": "Javierping",
       "url": "https://steamcommunity.com/id/javierping/",
-      "avatar": "https://avatars.akamai.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
+      "avatar": "https://avatars.fastly.steamstatic.com/3914e4f59641c86049cec1efc08618e69c8c8698_full.jpg",
       "privacy": "public",
       "level": 17,
       "libraryCount": 116,
@@ -659,7 +659,7 @@
           "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1798018484771,
+      "refreshAt": 1798051187330,
       "networkDegraded": false
     }
   }
