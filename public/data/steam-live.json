@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:10:38.974Z",
+  "updatedAt": "2026-12-24T09:51:09.498Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -12,6 +12,24 @@
       "memberSince": "18 августа",
       "recent": [
         {
+          "title": "skate.",
+          "appid": 3354750,
+          "hours": 8.8,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/29e9d8f346701c260386e70fb0b17f222ad1bd5c/capsule_231x87.jpg?t=1796831761",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/79c5a87b61a396cc6e6b69e3a083727f175dea83/header.jpg?t=1796831761",
+          "lastPlayed": "24 декабря",
+          "lastPlayedISO": "2026-12-24"
+        },
+        {
+          "title": "Counter-Strike 2",
+          "appid": 730,
+          "hours": 6.6,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_231x87.jpg?t=1793054556",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
+          "lastPlayed": "23 декабря",
+          "lastPlayedISO": "2026-12-23"
+        },
+        {
           "title": "s&box",
           "appid": 590830,
           "hours": 2.1,
@@ -19,28 +37,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/950e1a6fc78471d0e622e7f1c41ef2532b0e4ec3/header.jpg?t=1797601248",
           "lastPlayed": "23 декабря",
           "lastPlayedISO": "2026-12-23"
-        },
-        {
-          "title": "ROB RUN",
-          "appid": 4262460,
-          "hours": 1.6,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/0cef00dbfabf5f15adbf8b18e84cc8ef53dce963/capsule_231x87.jpg?t=1795595062",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
-          "lastPlayed": "22 декабря",
-          "lastPlayedISO": "2026-12-22"
-        },
-        {
-          "title": "skate.",
-          "appid": 3354750,
-          "hours": 8.6,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/29e9d8f346701c260386e70fb0b17f222ad1bd5c/capsule_231x87.jpg?t=1796831761",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3354750/79c5a87b61a396cc6e6b69e3a083727f175dea83/header.jpg?t=1796831761",
-          "lastPlayed": "21 декабря",
-          "lastPlayedISO": "2026-12-21"
         }
       ],
       "library": {
-        "totalHours": 224.69999999999996,
+        "totalHours": 224.89999999999998,
         "appsWithTime": 68,
         "hoursByAppId": {
           "440": 0.6,
@@ -95,7 +95,7 @@
           "3008130": 6.1,
           "3124540": 1.6,
           "3326230": 1.1,
-          "3354750": 8.6,
+          "3354750": 8.8,
           "3419430": 6.4,
           "3585490": 1.5,
           "3595230": 10.7,
@@ -154,7 +154,7 @@
           {
             "appid": 3354750,
             "title": "skate.",
-            "hours": 8.6
+            "hours": 8.8
           },
           {
             "appid": 4000,
@@ -185,28 +185,28 @@
       },
       "htmlRecent": [
         {
+          "title": "skate.",
+          "appid": 3354750,
+          "hours": 8.8,
+          "lastPlayed": "24 декабря",
+          "lastPlayedISO": "2026-12-24"
+        },
+        {
+          "title": "Counter-Strike 2",
+          "appid": 730,
+          "hours": 6.6,
+          "lastPlayed": "23 декабря",
+          "lastPlayedISO": "2026-12-23"
+        },
+        {
           "title": "s&box",
           "appid": 590830,
           "hours": 2.1,
           "lastPlayed": "23 декабря",
           "lastPlayedISO": "2026-12-23"
-        },
-        {
-          "title": "ROB RUN",
-          "appid": 4262460,
-          "hours": 1.6,
-          "lastPlayed": "22 декабря",
-          "lastPlayedISO": "2026-12-22"
-        },
-        {
-          "title": "skate.",
-          "appid": 3354750,
-          "hours": 8.6,
-          "lastPlayed": "21 декабря",
-          "lastPlayedISO": "2026-12-21"
         }
       ],
-      "refreshAt": 1798074637953,
+      "refreshAt": 1798105868457,
       "networkDegraded": false
     },
     "javierping": {
@@ -221,11 +221,11 @@
         {
           "title": "Half-Life 2",
           "appid": 220,
-          "hours": 12.9,
+          "hours": 13.9,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/header.jpg?t=1745368545",
-          "lastPlayed": "23 декабря",
-          "lastPlayedISO": "2026-12-23"
+          "lastPlayed": "24 декабря",
+          "lastPlayedISO": "2026-12-24"
         },
         {
           "title": "ULTRAKILL",
@@ -247,7 +247,7 @@
         }
       ],
       "library": {
-        "totalHours": 2598.2000000000003,
+        "totalHours": 2599.2000000000003,
         "appsWithTime": 329,
         "hoursByAppId": {
           "10": 2.8,
@@ -260,7 +260,7 @@
           "100": 0.9,
           "211": 0,
           "215": 1,
-          "220": 12.9,
+          "220": 13.9,
           "240": 6.3,
           "280": 0.4,
           "300": 3.3,
@@ -641,9 +641,9 @@
         {
           "title": "Half-Life 2",
           "appid": 220,
-          "hours": 12.9,
-          "lastPlayed": "23 декабря",
-          "lastPlayedISO": "2026-12-23"
+          "hours": 13.9,
+          "lastPlayed": "24 декабря",
+          "lastPlayedISO": "2026-12-24"
         },
         {
           "title": "ULTRAKILL",
@@ -660,7 +660,7 @@
           "lastPlayedISO": "2026-11-29"
         }
       ],
-      "refreshAt": 1798074637953,
+      "refreshAt": 1798105868457,
       "networkDegraded": false
     }
   }
