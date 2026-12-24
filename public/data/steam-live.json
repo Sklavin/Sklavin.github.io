@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:39:48.401Z",
+  "updatedAt": "2026-12-24T01:10:38.974Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -14,7 +14,7 @@
         {
           "title": "s&box",
           "appid": 590830,
-          "hours": 1.8,
+          "hours": 2.1,
           "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/a7026575473792b54bcd47f3a1f5bdfdd214aca7/capsule_231x87.jpg?t=1797601248",
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/950e1a6fc78471d0e622e7f1c41ef2532b0e4ec3/header.jpg?t=1797601248",
           "lastPlayed": "23 декабря",
@@ -40,7 +40,7 @@
         }
       ],
       "library": {
-        "totalHours": 224.39999999999998,
+        "totalHours": 224.69999999999996,
         "appsWithTime": 68,
         "hoursByAppId": {
           "440": 0.6,
@@ -61,7 +61,7 @@
           "460920": 1.2,
           "477160": 1.1,
           "552520": 3.7,
-          "590830": 1.8,
+          "590830": 2.1,
           "629760": 0.8,
           "632810": 1.6,
           "668580": 1.7,
@@ -187,7 +187,7 @@
         {
           "title": "s&box",
           "appid": 590830,
-          "hours": 1.8,
+          "hours": 2.1,
           "lastPlayed": "23 декабря",
           "lastPlayedISO": "2026-12-23"
         },
@@ -206,7 +206,7 @@
           "lastPlayedISO": "2026-12-21"
         }
       ],
-      "refreshAt": 1798051187330,
+      "refreshAt": 1798074637953,
       "networkDegraded": false
     },
     "javierping": {
@@ -218,6 +218,15 @@
       "libraryCount": 116,
       "memberSince": "13 марта 2022",
       "recent": [
+        {
+          "title": "Half-Life 2",
+          "appid": 220,
+          "hours": 12.9,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg?t=1745368545",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/header.jpg?t=1745368545",
+          "lastPlayed": "23 декабря",
+          "lastPlayedISO": "2026-12-23"
+        },
         {
           "title": "ULTRAKILL",
           "appid": 1229490,
@@ -235,19 +244,10 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/11ddff01a57313a3cc3fa0b74dc78a13b3a3fce1/header_alt_assets_11.jpg?t=1796894673",
           "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
-        },
-        {
-          "title": "R.E.P.O.",
-          "appid": 3241660,
-          "hours": 30,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/be0c8d662bb4c8749736fd8fe336bc5d27bb3618/capsule_231x87_alt_assets_3.jpg?t=1796910897",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg?t=1796910897",
-          "lastPlayed": "23 ноября",
-          "lastPlayedISO": "2026-11-23"
         }
       ],
       "library": {
-        "totalHours": 2598.1000000000004,
+        "totalHours": 2598.2000000000003,
         "appsWithTime": 329,
         "hoursByAppId": {
           "10": 2.8,
@@ -260,7 +260,7 @@
           "100": 0.9,
           "211": 0,
           "215": 1,
-          "220": 12.8,
+          "220": 12.9,
           "240": 6.3,
           "280": 0.4,
           "300": 3.3,
@@ -581,6 +581,7 @@
           "5072320": 0.1
         },
         "titleByAppId": {
+          "220": "Half-Life 2",
           "4000": "Garry's Mod",
           "108600": "Project Zomboid",
           "477160": "Human Fall Flat",
@@ -638,6 +639,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Half-Life 2",
+          "appid": 220,
+          "hours": 12.9,
+          "lastPlayed": "23 декабря",
+          "lastPlayedISO": "2026-12-23"
+        },
+        {
           "title": "ULTRAKILL",
           "appid": 1229490,
           "hours": 14.1,
@@ -650,16 +658,9 @@
           "hours": 55,
           "lastPlayed": "29 ноября",
           "lastPlayedISO": "2026-11-29"
-        },
-        {
-          "title": "R.E.P.O.",
-          "appid": 3241660,
-          "hours": 30,
-          "lastPlayed": "23 ноября",
-          "lastPlayedISO": "2026-11-23"
         }
       ],
-      "refreshAt": 1798051187330,
+      "refreshAt": 1798074637953,
       "networkDegraded": false
     }
   }
