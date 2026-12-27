@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:41:16.861Z",
+  "updatedAt": "2026-12-27T19:26:33.575Z",
   "source": "steamcommunity.com",
   "profiles": {
     "javops": {
@@ -11,6 +11,15 @@
       "libraryCount": 31,
       "memberSince": "18 августа",
       "recent": [
+        {
+          "title": "Garry's Mod",
+          "appid": 4000,
+          "hours": 8.4,
+          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1796661749",
+          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1796661749",
+          "lastPlayed": "27 декабря",
+          "lastPlayedISO": "2026-12-27"
+        },
         {
           "title": "skate.",
           "appid": 3354750,
@@ -28,24 +37,15 @@
           "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
           "lastPlayed": "23 декабря",
           "lastPlayedISO": "2026-12-23"
-        },
-        {
-          "title": "s&box",
-          "appid": 590830,
-          "hours": 2.1,
-          "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/a7026575473792b54bcd47f3a1f5bdfdd214aca7/capsule_231x87.jpg?t=1797601248",
-          "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/950e1a6fc78471d0e622e7f1c41ef2532b0e4ec3/header.jpg?t=1797601248",
-          "lastPlayed": "23 декабря",
-          "lastPlayedISO": "2026-12-23"
         }
       ],
       "library": {
-        "totalHours": 224.89999999999998,
+        "totalHours": 225.1,
         "appsWithTime": 68,
         "hoursByAppId": {
           "440": 0.6,
           "730": 6.6,
-          "4000": 8.2,
+          "4000": 8.4,
           "220240": 1.1,
           "225840": 0.1,
           "239140": 6.7,
@@ -159,7 +159,7 @@
           {
             "appid": 4000,
             "title": "Garry's Mod",
-            "hours": 8.2
+            "hours": 8.4
           },
           {
             "appid": 239140,
@@ -185,6 +185,13 @@
       },
       "htmlRecent": [
         {
+          "title": "Garry's Mod",
+          "appid": 4000,
+          "hours": 8.4,
+          "lastPlayed": "27 декабря",
+          "lastPlayedISO": "2026-12-27"
+        },
+        {
           "title": "skate.",
           "appid": 3354750,
           "hours": 8.8,
@@ -197,16 +204,9 @@
           "hours": 6.6,
           "lastPlayed": "23 декабря",
           "lastPlayedISO": "2026-12-23"
-        },
-        {
-          "title": "s&box",
-          "appid": 590830,
-          "hours": 2.1,
-          "lastPlayed": "23 декабря",
-          "lastPlayedISO": "2026-12-23"
         }
       ],
-      "refreshAt": 1798375276211,
+      "refreshAt": 1798399592252,
       "networkDegraded": false
     },
     "javierping": {
@@ -661,7 +661,7 @@
           "lastPlayedISO": "2026-12-24"
         }
       ],
-      "refreshAt": 1798375276211,
+      "refreshAt": 1798399592252,
       "networkDegraded": false
     }
   }
